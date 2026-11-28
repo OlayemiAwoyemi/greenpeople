@@ -7,6 +7,7 @@ import GreenFooter from "@/components/GreenFooter";
 import { Reveal, Pop } from "@/components/sky/Reveal";
 import { COMING, KYC_AS_OF, RACES, type Candidate, type Race } from "@/data/kyc";
 import type { Beat, Source } from "@/data/electionMatters";
+import { GOV_DATE, GOV_STATES, OFF_CYCLE, ZONES } from "@/data/kycGovernor";
 
 /** Both /kyc and /knowyourcandidates work; links keep whichever the reader came in on. */
 const useBase = () => (useLocation().pathname.startsWith("/knowyourcandidates") ? "/knowyourcandidates" : "/kyc");
@@ -79,6 +80,14 @@ export const KycHub = () => {
               </article>
             </Pop>
           ))}
+          <Pop delay={0.08 * RACES.length}>
+            <article className="glass h-full p-6 sm:p-8 flex flex-col">
+              <p className="eyebrow">{GOV_DATE}</p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">Governor</h2>
+              <p className="mt-2 text-foreground/75 flex-1">The major candidates in all {GOV_STATES.length} states voting for governor, state by state.</p>
+              <div className="mt-6"><Link to={`${base}/governor`} className="btn-primary !min-h-11">Find your state <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" /></Link></div>
+            </article>
+          </Pop>
           {COMING.map((c, i) => (
             <Pop key={c.title} delay={0.08 * (i + RACES.length)}>
               <article className="glass h-full p-6 sm:p-8 opacity-80">
@@ -257,6 +266,84 @@ export const KycCandidate = () => {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">More sources</h2>
           <Sources list={c.sources} />
         </section>
+        <div className="mt-8"><Method /></div>
+      </main>
+      <GreenFooter />
+    </div>
+  );
+};
+
+/* ---------- governor: states ---------- */
+
+export const KycGovHub = () => {
+  const base = useBase();
+  usePageMeta("Governor 2027: know your candidates | Green People", `The major governorship candidates in all ${GOV_STATES.length} states voting on ${GOV_DATE}, with every source.`);
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      <main className="pt-28 pb-20 max-w-5xl mx-auto px-5">
+        <Link to={base} className="inline-flex items-center gap-2 text-sm text-olive hover:underline"><FontAwesomeIcon icon={faArrowLeft} className="w-3 h-3" /> All races</Link>
+        <Reveal>
+          <p className="mt-4 eyebrow">Know Your Candidates · {GOV_DATE}</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">Governor</h1>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">{GOV_STATES.length} states elect a governor on {GOV_DATE}. Pick yours to see the major candidates side by side.</p>
+        </Reveal>
+        {ZONES.map((z) => (
+          <section key={z} className="mt-10">
+            <h2 className="eyebrow">{z}</h2>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {GOV_STATES.filter((g) => g.zone === z).map((g) => (
+                <Link key={g.slug} to={`${base}/governor/${g.slug}`} className="glass block p-4 hover:bg-white/70 transition-colors">
+                  <p className="text-lg font-bold text-foreground">{g.state}</p>
+                  <p className="mt-1 text-sm text-foreground/70">{g.candidates.map((c) => `${c.name.split(" ").slice(-1)[0]} (${c.party})`).join(" · ")}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p className="mt-10 text-sm text-foreground/70">No governorship vote in {OFF_CYCLE.join(", ")}: their governors were elected off-cycle.</p>
+        <div className="mt-6"><Method /></div>
+      </main>
+      <GreenFooter />
+    </div>
+  );
+};
+
+export const KycGovState = () => {
+  const base = useBase();
+  const { slug } = useParams();
+  const g = GOV_STATES.find((x) => x.slug === slug);
+  usePageMeta(g ? `${g.state} governor 2027: know your candidates | Green People` : "Know Your Candidates", g?.seat ?? "");
+  if (!g) return <Navigate to={`${base}/governor`} replace />;
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      <main className="pt-28 pb-20 max-w-6xl mx-auto px-5">
+        <Link to={`${base}/governor`} className="inline-flex items-center gap-2 text-sm text-olive hover:underline"><FontAwesomeIcon icon={faArrowLeft} className="w-3 h-3" /> All states</Link>
+        <Reveal>
+          <p className="mt-4 eyebrow">Governor · {g.zone} · {GOV_DATE}</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{g.state}</h1>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">{g.seat}{g.onList ? ` ${g.onList} tickets are on INEC's final list; these are the major ones.` : ""}</p>
+        </Reveal>
+        {g.notes?.map((n) => (
+          <div key={n} className="mt-5 glass p-4 flex gap-3 text-sm text-foreground/85">
+            <FontAwesomeIcon icon={faCircleInfo} className="mt-0.5 w-4 h-4 text-olive shrink-0" /> {n}
+          </div>
+        ))}
+        <div className={`mt-8 grid gap-4 sm:grid-cols-2 ${g.candidates.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          {g.candidates.map((c, i) => (
+            <Pop key={c.name} delay={0.05 * i}>
+              <article className="glass h-full p-5">
+                <p className="eyebrow">{c.party}{c.incumbent ? " · Incumbent" : ""}</p>
+                <h2 className="mt-1 text-xl font-bold text-foreground">{c.name}</h2>
+                <p className="mt-3 text-sm text-foreground/80">{c.who}</p>
+                {c.runningMate && <p className="mt-3 text-sm text-foreground/70">Running mate: {c.runningMate}</p>}
+              </article>
+            </Pop>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-foreground/70">Deeper records, plans and court files for each candidate are being added. For the presidential race, see the full side-by-side.</p>
+        <Sources list={g.sources} />
         <div className="mt-8"><Method /></div>
       </main>
       <GreenFooter />
