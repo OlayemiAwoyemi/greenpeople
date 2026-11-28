@@ -247,6 +247,5 @@ const PRESIDENT: Race = {
 export const RACES: Race[] = [PRESIDENT];
 export const COMING = [
   { title: "Senate", note: "Major candidates for all 109 seats, state by state, starting with Osun." },
-  { title: "Governor", note: "Major candidates in every state voting on 6 February 2027." },
   { title: "House of Representatives", note: "Major candidates for the 360 seats, after the Senate." },
 ];

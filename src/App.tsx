@@ -25,6 +25,8 @@ const Census = lazy(() => import("./pages/Census.tsx"));
 const ElectionMattersHub = lazy(() => import("./pages/ElectionMatters.tsx").then((m) => ({ default: m.ElectionMattersHub })));
 const KycHub = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycHub })));
 const KycRace = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycRace })));
+const KycGovHub = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycGovHub })));
+const KycGovState = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycGovState })));
 const KycCandidate = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycCandidate })));
 const EpisodePage = lazy(() => import("./pages/ElectionMatters.tsx").then((m) => ({ default: m.EpisodePage })));
 
@@ -56,9 +58,13 @@ const App = () => (
             <Route path="/election-matters" element={<ElectionMattersHub />} />
             <Route path="/election-matters/:episode" element={<EpisodePage />} />
             <Route path="/kyc" element={<KycHub />} />
+            <Route path="/kyc/governor" element={<KycGovHub />} />
+            <Route path="/kyc/governor/:slug" element={<KycGovState />} />
             <Route path="/kyc/:race" element={<KycRace />} />
             <Route path="/kyc/:race/:slug" element={<KycCandidate />} />
             <Route path="/knowyourcandidates" element={<KycHub />} />
+            <Route path="/knowyourcandidates/governor" element={<KycGovHub />} />
+            <Route path="/knowyourcandidates/governor/:slug" element={<KycGovState />} />
             <Route path="/knowyourcandidates/:race" element={<KycRace />} />
             <Route path="/knowyourcandidates/:race/:slug" element={<KycCandidate />} />
             <Route path="/:phone" element={<MemberPage />} />
