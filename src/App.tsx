@@ -23,6 +23,9 @@ const PhoneNumbers = lazy(() => import("./pages/PhoneNumbers.tsx"));
 const TestPage = lazy(() => import("./pages/TestPage.tsx"));
 const Census = lazy(() => import("./pages/Census.tsx"));
 const ElectionMattersHub = lazy(() => import("./pages/ElectionMatters.tsx").then((m) => ({ default: m.ElectionMattersHub })));
+const KycHub = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycHub })));
+const KycRace = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycRace })));
+const KycCandidate = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycCandidate })));
 const EpisodePage = lazy(() => import("./pages/ElectionMatters.tsx").then((m) => ({ default: m.EpisodePage })));
 
 const queryClient = new QueryClient();
@@ -52,6 +55,12 @@ const App = () => (
             <Route path="/census" element={<Census />} />
             <Route path="/election-matters" element={<ElectionMattersHub />} />
             <Route path="/election-matters/:episode" element={<EpisodePage />} />
+            <Route path="/kyc" element={<KycHub />} />
+            <Route path="/kyc/:race" element={<KycRace />} />
+            <Route path="/kyc/:race/:slug" element={<KycCandidate />} />
+            <Route path="/knowyourcandidates" element={<KycHub />} />
+            <Route path="/knowyourcandidates/:race" element={<KycRace />} />
+            <Route path="/knowyourcandidates/:race/:slug" element={<KycCandidate />} />
             <Route path="/:phone" element={<MemberPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
