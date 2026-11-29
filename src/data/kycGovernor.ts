@@ -366,54 +366,193 @@ export const GOV_STATES: GovState[] = [
   /* ---------------- South South ---------------- */
   {
     slug: "akwa-ibom", state: "Akwa Ibom", zone: "South South",
-    seat: "Governor Umo Eno is seeking a second term, now on the APC after leaving the PDP.",
+    seat: "Governor Umo Eno is seeking a second term, now on the APC after leaving the PDP in June 2025.",
     candidates: [
-      { name: "Umo Eno", party: "APC", incumbent: true, who: "Governor since 2023, elected on the PDP." },
-      { name: "John Akpanudoedehe", party: "ADC", who: "Former Minister of State for the FCT." },
+      {
+        name: "Umo Eno", party: "APC", incumbent: true, runningMate: "Akon Eyakenyi",
+        who: "Governor since 2023; a pastor and businessman, elected on the PDP.",
+        age: 62, from: "Ikot Ekpene Udo, Nsit Ubium LGA (born 24 April 1964)",
+        education: "University of Uyo; INEC lists FSLC, WASC and a B.Sc.",
+        offices: [
+          { years: "2023–now", role: "Governor of Akwa Ibom State" },
+          { years: "2021–2022", role: "Akwa Ibom Commissioner for Lands and Water Resources" },
+        ],
+        pastRuns: [
+          "2023: won the governorship on the PDP.",
+          "2026: won the APC primary with 392,653 votes.",
+        ],
+        plan: "Review and \"reload\" his ARISE Agenda (Agriculture, Rural development, Infrastructure, Security, Education); finish projects in all 31 LGAs.",
+        record: [
+          { kind: "note", text: "Left the PDP for the APC on 6 June 2025, saying the state should align with the federal government. Most of the state's political establishment moved with him.", source: s("Why I dumped PDP for APC (Legit)", "https://www.legit.ng/politics/1658645-why-i-dumped-pdp-apc-akwa-ibom-governor-eno-explains") },
+          { kind: "note", text: "Founder of All Nations Christian Ministry International; the first clergyman to govern the state.", source: s("Umo Eno (Wikiwand)", "https://www.wikiwand.com/en/articles/Umo_Eno") },
+          { kind: "concern", text: "His ADC rival accuses his government of lacking accountability and has criticised its handling of the dispute over 76 oil wells. These are opponents' claims.", source: s("Ex-senator warns against losing oil wells (AllAfrica)", "https://allafrica.com/stories/202602240412.html") },
+        ],
+        sources: [s("Eno wins APC primary, names Eyakenyi (Akwa Ibom Government)", "https://akwaibomstate.gov.ng/celebrations-as-gov-eno-emerges-winner-of-aibom-apc-guber-primary-with-392653-votes/")],
+      },
+      {
+        name: "John Akpanudoedehe", party: "ADC", runningMate: "Ekerette Solomon",
+        who: "Former senator and former FCT minister of state; the APC's former interim national secretary.",
+        age: 63, from: "Afaha Offot, Uyo LGA (born 9 November 1963)",
+        offices: [
+          { years: "2020–2022", role: "Interim National Secretary of the APC (party office)" },
+          { years: "2007–2008", role: "Minister of State for the Federal Capital Territory" },
+          { years: "1999–2003", role: "Senator for Akwa Ibom North-East" },
+        ],
+        pastRuns: [
+          "2023: NNPP candidate for governor; lost to Eno.",
+          "2026: won the ADC primary with 66,099 votes.",
+        ],
+        plan: "Campaigns on youth unemployment, accountability and keeping Akwa Ibom's disputed oil wells.",
+        record: [
+          { kind: "note", text: "Has moved between the PDP, the APC, the NNPP and now the ADC; says he left the APC after party leaders conspired against him.", source: s("I left APC after leaders conspired against me (Leadership)", "https://leadership.ng/i-left-apc-after-party-leaders-conspired-against-me-akpanudoedehe/") },
+        ],
+        sources: [s("Akpanudoedehe wins ADC primary (Premium Times)", "https://www.premiumtimesng.com/regional/south-south-regional/882517-2027-akpanudoedehe-wins-akwa-ibom-adc-governorship-primary-election.html"), s("John James Akpan Udo-Edehe (Wikipedia)", "https://en.wikipedia.org/wiki/John_James_Akpan_Udo-Edehe")],
+      },
     ],
-    sources: [ADC_LIST, INEC_LIST],
+    sources: [s("How Eno's defection reshaped the contest (ThisDay)", "https://www.thisdaylive.com/2026/11/14/akwa-ibom-how-enos-defection-reshaped-governorship-contest/"), INEC_LIST],
   },
   {
     slug: "cross-river", state: "Cross River", zone: "South South", onList: 10,
     seat: "Governor Bassey Otu (APC) is seeking a second term.",
     candidates: [
-      { name: "Bassey Otu", party: "APC", incumbent: true, runningMate: "Peter Odey", who: "Governor since 2023; former senator and member of the House of Representatives." },
-      { name: "Arthur Jarvis Archibong", party: "PDP", who: "Founder of Arthur Jarvis University; has pledged a single four-year term." },
-      { name: "Nkoyo Toyo", party: "ADC", runningMate: "Magam Ntui", who: "Former member of the House of Representatives for Calabar Municipal/Odukpani and former ambassador, 67." },
+      {
+        name: "Bassey Otu", party: "APC", incumbent: true, runningMate: "Peter Odey",
+        who: "Governor since 2023; former senator and member of the House of Representatives.",
+        age: 67, from: "Calabar (born 18 October 1959)",
+        offices: [
+          { years: "2023–now", role: "Governor of Cross River State" },
+          { years: "2011–2015", role: "Senator for Cross River South" },
+          { years: "2003–2011", role: "Member, House of Representatives (Calabar Municipal/Odukpani)" },
+        ],
+        pastRuns: ["2023: won the governorship on the APC."],
+        plan: "His \"People First\" agenda: debt reduction, asset recovery, roads, health and civil-service reform.",
+        record: [
+          { kind: "strength", text: "Says he cut the inherited domestic debt from about N204bn to about N132bn without new loans. This is the government's own figure.", source: s("We've reduced domestic debt by N70bn (ThisDay)", "https://www.thisdaylive.com/2026/11/01/c-river-weve-reduced-domestic-debt-by-n70bn-governor-otu/") },
+          { kind: "note", text: "Doctors' pay was moved to the federal scale and other health workers got a 50% rise.", source: s("Otu's record faces public scrutiny (The Sun)", "https://thesun.ng/2027-otus-record-faces-public-scrutiny/") },
+          { kind: "concern", text: "A TheCable opinion piece at his midterm argued that low internally generated revenue and debt leave the state fiscally exposed.", source: s("Midterm assessment of Otu (TheCable)", "https://www.thecable.ng/mid-term-assessment-a-critical-review-of-cross-river-states-socio-economic-struggles-under-bassey-otu") },
+        ],
+        sources: [s("Bassey Otu (Wikipedia)", "https://en.wikipedia.org/wiki/Bassey_Otu")],
+      },
+      {
+        name: "Arthur Jarvis Archibong", party: "PDP",
+        who: "Founder and proprietor of Arthur Jarvis University; has pledged a single four-year term.",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: ["2023: sought the PDP governorship ticket.", "2026: the PDP's candidate."],
+        plan: "Promises a focused, people-driven administration and one term only.",
+        record: [
+          { kind: "note", text: "Pledged in Calabar to serve only one term if elected.", source: s("Archibong vows a single term (Premium Times)", "https://www.premiumtimesng.com/?p=903183") },
+        ],
+        sources: [s("Cross River PDP chooses Archibong (AllAfrica)", "https://allafrica.com/stories/202605260612.html")],
+      },
+      {
+        name: "Nkoyo Toyo", party: "ADC", runningMate: "Magam Ntui",
+        who: "Lawyer and women's-rights campaigner; former member of the House of Representatives and former ambassador.",
+        age: 68, from: "Calabar Municipality/Odukpani (born 5 November 1958)",
+        education: "Law, Ahmadu Bello University; called to the Bar in 1980.",
+        offices: [
+          { years: "2011–2015", role: "Member, House of Representatives (Calabar Municipality/Odukpani)" },
+          { years: "2008–2011", role: "Ambassador to Ethiopia and Djibouti; Permanent Representative to the African Union" },
+        ],
+        pastRuns: ["2023: sought the PDP governorship ticket; unsuccessful."],
+        plan: "Campaigns on integrity, accountability and transparency in government.",
+        record: [
+          { kind: "note", text: "Co-founded Gender and Development Action (GADA).", source: s("Amb. Nkoyo Toyo (Bridge Leadership)", "https://eplf.thebridgeleadership.org/?p=4854") },
+          { kind: "note", text: "INEC listed her on the final list; Leadership gives her age as 67.", source: s("Toyo makes INEC final list (Leadership)", "https://leadership.ng/?p=745381") },
+        ],
+        sources: [s("Nkoyo Toyo (Wikipedia)", "https://www.wikipedia.com/wiki/Nkoyo_Toyo")],
+      },
+      { name: "John Odey Ukpan", party: "NDC", who: "The NDC's nominee on the final list." },
     ],
-    sources: [
-      s("Nkoyo Toyo makes INEC final list (Leadership)", "https://leadership.ng/?p=745381"),
-      s("Cross River PDP chooses Archibong (AllAfrica)", "https://allafrica.com/stories/202605260612.html"),
-      s("Otu wins Cross River APC primary (Premium Times)", "https://www.premiumtimesng.com/?p=882022"),
-    ],
+    sources: [s("Toyo, Ntui make INEC final list (Leadership)", "https://leadership.ng/?p=745381")],
   },
   {
     slug: "delta", state: "Delta", zone: "South South", onList: 16,
     seat: "Governor Sheriff Oborevwori is seeking a second term, now on the APC after leaving the PDP in 2025.",
     notes: ["A rival ADC primary produced a different result; the party's Delta chapter is divided."],
     candidates: [
-      { name: "Sheriff Oborevwori", party: "APC", incumbent: true, who: "Governor since 2023, elected on the PDP; unopposed in the APC primary." },
-      { name: "Great Ogboru", party: "ADC", who: "Veteran Delta politician who has run for governor several times." },
+      {
+        name: "Sheriff Oborevwori", party: "APC", incumbent: true,
+        who: "Governor since 2023; Speaker of the Delta Assembly 2017–2023.",
+        age: 63, from: "Osubi, Okpe LGA (born 19 June 1963)",
+        education: "B.Sc. Political Science (Ambrose Alli University); M.Sc. Political Science (Delta State University); executive certificates from Manchester and LSE.",
+        offices: [
+          { years: "2023–now", role: "Governor of Delta State" },
+          { years: "2017–2023", role: "Speaker, Delta State House of Assembly" },
+          { years: "1996", role: "Councillor, Okpe Local Government" },
+        ],
+        pastRuns: [
+          "2023: won the governorship on the PDP.",
+          "2026: unopposed in the APC primary, 345,375 votes.",
+        ],
+        record: [
+          { kind: "note", text: "Two rivals sued in 2022–23 alleging forged certificates and false age. The Supreme Court dismissed both cases and ordered one of the plaintiffs to pay costs.", source: s("Supreme Court dismisses perjury case (ThisDay)", "https://www.thisdaylive.com/2023/07/07/supreme-court-dismisses-perjury-case-against-gov-oborevwori/") },
+          { kind: "note", text: "Moved from the PDP to the APC in 2025, as Delta's ruling party switched sides.", source: s("Oborevwori emerges APC candidate (Guardian)", "https://guardian.ng/politics/oborevwori-emerges-delta-apc-governorship-candidate-with-345375-votes/") },
+        ],
+        sources: [s("Sheriff Oborevwori (Wikipedia)", "https://en.wikipedia.org/wiki/Sheriff_Oborevwori")],
+      },
+      {
+        name: "Great Ogboru", party: "ADC", runningMate: "Afiari Gloria",
+        who: "Businessman; has run for governor of Delta on five different platforms.",
+        age: 68, from: "Delta (born 10 April 1958)",
+        education: "BA (Chartered Institute of Marketing); MBA (Huron University, London); MA (University of Kent).",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: [
+          "2003: Alliance for Democracy; 2007: Democratic People's Party; 2015: Labour Party; 2019: APC. Lost each time.",
+          "2026: won the ADC primary with 38,151 votes.",
+        ],
+        record: [
+          { kind: "note", text: "A rival faction of the Delta ADC disputes the primary.", source: s("Ogboru emerges Delta ADC candidate (Guardian)", "https://guardian.ng/politics/ogboru-emerges-delta-adc-governorship-candidate/") },
+        ],
+        sources: [s("Great Ogboru (Wikipedia)", "https://en.wikipedia.com/wiki/Great_Ogboru"), s("Ogboru clinches ADC ticket (Premium Times)", "https://www.premiumtimesng.com/news/top-news/882895-2027-ogboru-clinches-adc-governorship-ticket-in-delta.html")],
+      },
       { name: "Chris Iyovwaye", party: "NDC", who: "The NDC's nominee." },
     ],
-    sources: [
-      s("Oborevwori emerges APC candidate with 345,375 votes (Guardian)", "https://guardian.ng/politics/oborevwori-emerges-delta-apc-governorship-candidate-with-345375-votes/"),
-      s("Ogboru emerges Delta ADC candidate (Guardian)", "https://guardian.ng/politics/ogboru-emerges-delta-adc-governorship-candidate/"),
-      s("NDC candidate rejects Oborevwori endorsement (Guardian)", "https://guardian.ng/?p=2924132"),
-    ],
+    sources: [s("NDC candidate rejects Oborevwori endorsement (Guardian)", "https://guardian.ng/?p=2924132")],
   },
   {
     slug: "rivers", state: "Rivers", zone: "South South", onList: 19,
     seat: "Governor Siminalayi Fubara withdrew from the APC primary and is not running.",
+    notes: ["A rival faction of the Rivers ADC claims the ticket for Fara Dagogo."],
     candidates: [
-      { name: "Kingsley Chinda", party: "APC", runningMate: "Major Jack", who: "Former Minority Leader of the House of Representatives; backed by Nyesom Wike's coalition." },
-      { name: "Gabriel Pidomson", party: "ADC", who: "Former Secretary to the Rivers State Government." },
-      { name: "Dumo Lulu-Briggs", party: "NDC", who: "The NDC's nominee." },
+      {
+        name: "Kingsley Chinda", party: "APC", runningMate: "Major Jack",
+        who: "Lawyer; member of the House of Representatives for Obio/Akpor since 2011 and a close ally of FCT Minister Nyesom Wike.",
+        age: 60, from: "Elelenwo, Obio/Akpor LGA (born 24 March 1966)",
+        education: "Lawyer; attended Rivers State University.",
+        offices: [
+          { years: "2023–2026", role: "Minority Leader, House of Representatives" },
+          { years: "2011–now", role: "Member, House of Representatives (Obio/Akpor)" },
+          { years: "2007–2010", role: "Rivers Commissioner for Environment" },
+          { years: "2005–2007", role: "Legal Adviser, Obio/Akpor Local Government Council" },
+        ],
+        pastRuns: ["2026: sole aspirant and APC candidate after Fubara withdrew."],
+        plan: "Says he will pursue peace in Rivers after years of conflict between Wike and Fubara.",
+        record: [
+          { kind: "concern", text: "He ran in the APC primary while still the PDP's Minority Leader; his resignation, dated 23 April, was read nearly two months later. Lawmakers questioned the timing.", source: s("Posers as Chinda resigns as minority leader (ThisDay)", "https://www.thisdaylive.com/2026/06/03/posers-as-chinda-apc-guber-candidate-in-rivers-resigns-as-reps-minority-leader/") },
+        ],
+        sources: [s("Kingsley Chinda (Wikipedia)", "https://en.wikipedia.org/wiki/Kingsley_Chinda"), s("Chinda resigns as Reps minority leader (Premium Times)", "https://www.premiumtimesng.com/news/headlines/884585-just-in-rivers-apc-governorship-candidate-kingsley-chinda-formally-resigns-as-reps-minority-leader.html")],
+      },
+      {
+        name: "Gabriel Pidomson", party: "ADC", runningMate: "Okumgba David Amapakaye",
+        who: "Former Secretary to the Rivers State Government.",
+        offices: [{ years: "—", role: "Former Secretary to the Rivers State Government" }],
+        pastRuns: ["2026: won the ADC primary with 112,068 votes."],
+        record: [
+          { kind: "note", text: "A rival state faction claims the ADC ticket; the party denies that Rotimi Amaechi backed Pidomson.", source: s("Rivers ADC crisis deepens (BusinessDay)", "https://businessday.ng/politics/article/rivers-adc-crisis-deepens-as-dagogo-pidomson-claim-governorship-ticket/") },
+        ],
+        sources: [s("Ex-SSG emerges ADC candidate (Channels)", "https://www.channelstv.com/?p=1028369")],
+      },
+      {
+        name: "Dumo Lulu-Briggs", party: "NDC",
+        who: "Oil businessman; eldest son of the late oil magnate Olu Benson Lulu-Briggs.",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: ["This is his third run for Rivers governor."],
+        sources: [s("Lulu-Briggs running a third time (Billionaires.Africa)", "https://www.billionaires.africa/2026/06/06/nigerian-oil-heir-dumo-lulu-briggs-is-running-for-rivers-state-governor-for-the-third-time/")],
+      },
     ],
     sources: [
-      s("INEC final list: 19 Rivers governorship candidates (The Nigeria Lawyer)", "https://thenigerialawyer.com/?p=474758"),
+      s("INEC final list: 19 Rivers candidates (The Nigeria Lawyer)", "https://thenigerialawyer.com/?p=474758"),
       s("Fubara withdraws, Chinda wins APC primary (AllAfrica)", "https://allafrica.com/stories/202605220633.html"),
-      s("ADC picks Pidomson (Guardian)", "https://guardian.ng/?p=2846230"),
     ],
   },
 
