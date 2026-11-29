@@ -7,7 +7,7 @@ import GreenFooter from "@/components/GreenFooter";
 import { Reveal, Pop } from "@/components/sky/Reveal";
 import { COMING, KYC_AS_OF, RACES, type Candidate, type Race } from "@/data/kyc";
 import type { Beat, Source } from "@/data/electionMatters";
-import { GOV_DATE, GOV_STATES, OFF_CYCLE, ZONES } from "@/data/kycGovernor";
+import { GOV_DATE, GOV_STATES, OFF_CYCLE, ZONES, type GovCandidate } from "@/data/kycGovernor";
 
 /** Both /kyc and /knowyourcandidates work; links keep whichever the reader came in on. */
 const useBase = () => (useLocation().pathname.startsWith("/knowyourcandidates") ? "/knowyourcandidates" : "/kyc");
@@ -309,12 +309,21 @@ export const KycGovHub = () => {
   );
 };
 
+const anchor = (c: GovCandidate) => c.name.toLowerCase().replace(/[^a-z]+/g, "-");
+const GRow = ({ label, g, cell }: { label: string; g: GovCandidate[]; cell: (c: GovCandidate) => ReactNode }) => (
+  <tr className="border-t border-deep/[0.08] align-top">
+    <th scope="row" className="sticky left-0 bg-white/80 backdrop-blur py-3 pr-4 text-left text-[12px] font-semibold uppercase tracking-wider text-muted-foreground w-36">{label}</th>
+    {g.map((c) => <td key={c.name} className="py-3 px-3 text-sm text-foreground/85 min-w-[11rem]">{cell(c)}</td>)}
+  </tr>
+);
+
 export const KycGovState = () => {
   const base = useBase();
   const { slug } = useParams();
   const g = GOV_STATES.find((x) => x.slug === slug);
   usePageMeta(g ? `${g.state} governor 2027: know your candidates | Green People` : "Know Your Candidates", g?.seat ?? "");
   if (!g) return <Navigate to={`${base}/governor`} replace />;
+  const deep = g.candidates.filter((c) => c.record || c.offices);
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -338,11 +347,87 @@ export const KycGovState = () => {
                 <h2 className="mt-1 text-xl font-bold text-foreground">{c.name}</h2>
                 <p className="mt-3 text-sm text-foreground/80">{c.who}</p>
                 {c.runningMate && <p className="mt-3 text-sm text-foreground/70">Running mate: {c.runningMate}</p>}
+                {(c.record || c.offices) && <a href={`#${anchor(c)}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-olive">Full profile <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" /></a>}
               </article>
             </Pop>
           ))}
         </div>
-        <p className="mt-6 text-sm text-foreground/70">Deeper records, plans and court files for each candidate are being added. For the presidential race, see the full side-by-side.</p>
+        {deep.length > 0 ? (
+          <>
+            <h2 className="mt-12 text-2xl font-bold text-foreground">Side by side</h2>
+            <div className="mt-4 glass overflow-x-auto">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className="sticky left-0 bg-white/80 backdrop-blur" />
+                    {g.candidates.map((c) => (
+                      <th key={c.name} scope="col" className="py-3 px-3 text-left">
+                        <a href={`#${anchor(c)}`} className="font-bold text-foreground hover:text-olive">{c.name}</a>
+                        <span className="block text-[12px] font-medium text-muted-foreground">{c.party}</span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <GRow label="Age" g={g.candidates} cell={(c) => c.age ?? "Not published"} />
+                  <GRow label="From" g={g.candidates} cell={(c) => c.from ?? "—"} />
+                  <GRow label="Running mate" g={g.candidates} cell={(c) => c.runningMate ?? "—"} />
+                  <GRow label="Education" g={g.candidates} cell={(c) => c.education ?? "Not published"} />
+                  <GRow label="Highest office" g={g.candidates} cell={(c) => (c.offices?.[0] ? `${c.offices[0].role} (${c.offices[0].years})` : "—")} />
+                  <GRow label="Past runs" g={g.candidates} cell={(c) => c.pastRuns?.join(" ") ?? "—"} />
+                  <GRow label="Plan" g={g.candidates} cell={(c) => c.plan ?? "Not yet published"} />
+                  <GRow label="Concerns on record" g={g.candidates} cell={(c) => (c.record ? `${c.record.filter((r) => r.kind === "concern").length} of ${c.record.length} items` : "—")} />
+                  <GRow label="Ticket status" g={g.candidates} cell={(c) => (/court|disput|challeng/i.test(`${c.note ?? ""} ${c.who}`) ? <span className="text-destructive">Disputed or challenged</span> : "Clear")} />
+                </tbody>
+              </table>
+            </div>
+            {deep.map((c) => (
+              <section key={c.name} id={anchor(c)} className="mt-10 glass p-6 sm:p-8 scroll-mt-28">
+                <p className="eyebrow">{c.party}{c.incumbent ? " · Incumbent" : ""}</p>
+                <h2 className="mt-1 text-2xl font-bold text-foreground">{c.name}</h2>
+                <p className="mt-2 text-foreground/80">{c.who}</p>
+                <dl className="mt-5 grid gap-4 sm:grid-cols-2 text-sm">
+                  {c.age && <div><dt className="eyebrow">Age</dt><dd className="mt-1 text-foreground/85">{c.age}{c.from ? ` · ${c.from}` : ""}</dd></div>}
+                  {c.education && <div><dt className="eyebrow">Education</dt><dd className="mt-1 text-foreground/85">{c.education}</dd></div>}
+                  {c.runningMate && <div><dt className="eyebrow">Running mate</dt><dd className="mt-1 text-foreground/85">{c.runningMate}</dd></div>}
+                  {c.plan && <div><dt className="eyebrow">Plan</dt><dd className="mt-1 text-foreground/85">{c.plan}</dd></div>}
+                </dl>
+                {c.offices && (
+                  <>
+                    <h3 className="mt-6 eyebrow">Offices held</h3>
+                    <ul className="mt-2 space-y-1 text-sm text-foreground/85">{c.offices.map((o) => <li key={o.role}><span className="font-semibold">{o.years}</span> · {o.role}</li>)}</ul>
+                  </>
+                )}
+                {c.pastRuns && (
+                  <>
+                    <h3 className="mt-6 eyebrow">Past runs</h3>
+                    <ul className="mt-2 space-y-1 text-sm text-foreground/85 list-disc pl-5">{c.pastRuns.map((r) => <li key={r}>{r}</li>)}</ul>
+                  </>
+                )}
+                {c.record && (
+                  <>
+                    <h3 className="mt-6 eyebrow">On the record</h3>
+                    <ul className="mt-2 space-y-3">
+                      {c.record.map((r) => {
+                        const k = r.kind === "strength" ? { label: "Strength", cls: "bg-olive/15 text-olive" } : r.kind === "concern" ? { label: "Concern", cls: "bg-destructive/10 text-destructive" } : { label: "Note", cls: "bg-deep/10 text-foreground/70" };
+                        return (
+                          <li key={r.text} className="text-sm text-foreground/85">
+                            <span className={`mr-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${k.cls}`}>{k.label}</span>{r.text}
+                            <Sources list={[r.source]} />
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </>
+                )}
+                {c.sources && <Sources list={c.sources} />}
+              </section>
+            ))}
+          </>
+        ) : (
+          <p className="mt-6 text-sm text-foreground/70">Full profiles for this state are being added, zone by zone.</p>
+        )}
+        <h2 className="mt-10 text-lg font-bold text-foreground">Sources for this race</h2>
         <Sources list={g.sources} />
         <div className="mt-8"><Method /></div>
       </main>

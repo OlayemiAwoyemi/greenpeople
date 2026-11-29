@@ -15,6 +15,19 @@ export type GovCandidate = {
   incumbent?: boolean;
   /** Dispute, court case or other question about the ticket. */
   note?: string;
+  /* ---- full profile (filled state by state) ---- */
+  age?: number;
+  from?: string;
+  education?: string;
+  /** Offices held, most recent first. */
+  offices?: { years: string; role: string }[];
+  /** Earlier runs for office and how they ended. */
+  pastRuns?: string[];
+  /** What they say they will do, in their words where reported. */
+  plan?: string;
+  /** What the public record shows: strengths, concerns, or plain notes. */
+  record?: { kind: "strength" | "concern" | "note"; text: string; source: Source }[];
+  sources?: Source[];
 };
 export type GovState = {
   slug: string;
@@ -409,15 +422,73 @@ export const GOV_STATES: GovState[] = [
     slug: "lagos", state: "Lagos", zone: "South West", onList: 17,
     seat: "Governor Babajide Sanwo-Olu (APC) is term-limited.",
     candidates: [
-      { name: "Obafemi Hamzat", party: "APC", runningMate: "Damilola Sonayon-James", who: "Deputy governor of Lagos, 62. The ADC candidate's lawyers have challenged his eligibility over a claimed US oath of allegiance, an allegation." },
-      { name: "Gbadebo Rhodes-Vivour", party: "ADC", runningMate: "Babatunde Gbadamosi", who: "Architect, 43; the Labour Party's 2023 candidate, who came second with 312,329 votes." },
-      { name: "Adedeji Doherty", party: "PDP", who: "The PDP's nominee." },
-      { name: "Olufunso Doherty", party: "NDC", who: "The NDC's nominee." },
+      {
+        name: "Obafemi Hamzat", party: "APC", runningMate: "Damilola Sonayon-James",
+        who: "Deputy governor of Lagos since 2019; an engineer who has served in Lagos cabinets since 2005.",
+        age: 62, from: "Lagos (born 19 September 1964)",
+        education: "Engineer; degrees from the University of Ibadan and Cranfield University (UK), per published biographies.",
+        offices: [
+          { years: "2019–now", role: "Deputy Governor of Lagos State (two terms)" },
+          { years: "2015", role: "Special Adviser on Works to the Minister of Works, Power and Housing" },
+          { years: "2011–2015", role: "Lagos Commissioner for Works and Infrastructure" },
+          { years: "2005–2011", role: "Lagos Commissioner for Science and Technology" },
+        ],
+        pastRuns: ["Elected deputy governor on Sanwo-Olu's ticket in 2019 and 2023."],
+        plan: "Continuity of the Sanwo-Olu agenda; the APC's campaign has not yet published a full manifesto.",
+        record: [
+          { kind: "strength", text: "As science and technology commissioner he pushed the digitisation of government processes, which helped remove ghost workers from the state payroll.", source: s("Hamzat's path to the governorship (BusinessDay)", "https://stg18326.businessday.ng/?p=1124131") },
+          { kind: "note", text: "Before government he worked at Columbia University, Merrill Lynch, Morgan Stanley and Oando.", source: s("Profile: Hamzat's milestone as two-term deputy (WithinNigeria)", "https://www.withinnigeria.com/2026/04/30/profile-focus-hamzats-milestone-as-lagos-first-two-term-deputy-eyes-on-governorship-ambition/") },
+          { kind: "concern", text: "The ADC candidate's lawyers have challenged his eligibility, claiming he swore a US oath of allegiance. This is an allegation; no court has ruled on it.", source: s("Lagos APC campaign council; eligibility challenge (Legit)", "https://www.legit.ng/politics/1731409-lagos-apc-releases-2027-campaign-council-list-sanwo-olu-fashola-ambode/") },
+        ],
+        sources: [s("Femi Hamzat (Wikipedia)", "https://en.wikipedia.org/wiki/Femi_Hamzat")],
+      },
+      {
+        name: "Gbadebo Rhodes-Vivour", party: "ADC", runningMate: "Babatunde Gbadamosi",
+        who: "Architect; the Labour Party's 2023 candidate, who came second.",
+        age: 43, from: "Lagos Island (born 8 March 1983)",
+        education: "Bachelor and Master of Architecture; Master of Research and Public Policy. Trained at MIT.",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: [
+          "2019: PDP candidate for Lagos West Senate; lost.",
+          "2023: Labour Party candidate for governor; second with 312,329 votes.",
+        ],
+        plan: "Says he will run on grassroots structures built since 2023, not on Peter Obi's backing.",
+        record: [
+          { kind: "note", text: "Left the Labour Party for the ADC in September 2025, saying the opposition must unite.", source: s("Rhodes-Vivour joins the ADC (BusinessDay)", "https://businessday.ng/news/article/rhodes-vivour-joins-the-african-democratic-congress-strengthening-the-opposition-coalition-for-the-2027-elections/") },
+          { kind: "note", text: "Criticised in 2023 for saying he did not \"think in Yoruba\"; says he has since hired a teacher and will campaign partly in Yoruba.", source: s("Rhodes-Vivour to campaign in Yoruba (Legit)", "https://www.legit.ng/politics/1731384-gbadebo-rhodes-vivour-promises-campaign-yoruba-2027-lagos-election/") },
+          { kind: "note", text: "Claims the APC kept Lagos in 2023 through violence rather than popularity. That is his allegation.", source: s("I'll win without Obi, says Rhodes-Vivour (Tribune)", "https://tribuneonlineng.com/2027-ill-win-lagos-guber-election-without-obi-obidient-movement-rhodes-vivour/") },
+        ],
+        sources: [s("Gbadebo Rhodes-Vivour (Wikipedia)", "https://en.wikipedia.org/wiki/Gbadebo_Rhodes-Vivour")],
+      },
+      {
+        name: "Adedeji Doherty", party: "PDP",
+        who: "Former Lagos PDP chairman; South-West zonal chairman of the PDP faction loyal to Nyesom Wike.",
+        offices: [{ years: "—", role: "Former Lagos State chairman of the PDP (party office)" }],
+        pastRuns: ["Emerged as the PDP's consensus candidate in May 2026."],
+        plan: "Security, education, healthcare and power; promises strong opposition to the APC.",
+        record: [
+          { kind: "note", text: "Declared the sole PDP candidate after a consensus process, not a contested primary.", source: s("Doherty emerges Lagos PDP consensus candidate (NAN)", "https://nannews.ng/primary-7/") },
+        ],
+        sources: [s("Doherty vows to tackle insecurity (VON)", "https://von.gov.ng/?p=605671")],
+      },
+      {
+        name: "Funso Doherty", party: "NDC", runningMate: "Tolani Animashaun",
+        who: "Former investment banker and political-reform campaigner; a regular critic of the Lagos APC.",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: [
+          "Sought the PDP governorship ticket before leaving the party.",
+          "Declared under the ADC in April 2026, then accepted the NDC's nomination in June 2026.",
+        ],
+        plan: "A 34-point manifesto; promises transparency and strict enforcement of the Code of Conduct for public officers.",
+        record: [
+          { kind: "note", text: "Changed party twice in 2026 before settling on the NDC.", source: s("Funso Doherty accepts NDC nomination (Guardian)", "https://guardian.ng/politics/2027-funso-doherty-accepts-ndcs-nomination-as-lagos-guber-candidate/") },
+        ],
+        sources: [s("Doherty unveils 34-point manifesto (AllAfrica)", "https://allafrica.com/stories/202610090330.html")],
+      },
     ],
     sources: [
       s("INEC final list: 17 Lagos governorship candidates (Legit)", "https://www.legit.ng/politics/1735510-inec-final-list-17-lagos-state-governorship-candidates-2027-election/"),
       s("Lagos 2027: Hamzat's head start, Rhodes-Vivour's challenge (ThisDay)", "https://www.thisdaylive.com/2026/09/01/lagos-2027-hamzats-head-start-rhodes-vivours-challenge-and-oppositions-equation/"),
-      s("Lagos APC campaign council; eligibility challenge (Legit)", "https://www.legit.ng/politics/1731409-lagos-apc-releases-2027-campaign-council-list-sanwo-olu-fashola-ambode/"),
     ],
   },
   {
@@ -425,8 +496,42 @@ export const GOV_STATES: GovState[] = [
     seat: "Governor Dapo Abiodun (APC) is term-limited.",
     notes: ["No PDP candidate is on the final list: Ladi Adebutu and his running mate were omitted."],
     candidates: [
-      { name: "Solomon Adeola", party: "APC", runningMate: "Kudirat Adegunwa-Balogun", who: "Senator for Ogun West, known as Yayi; earlier senator for Lagos West (2015–2023)." },
-      { name: "Jimi Adebisi Lawal", party: "ADC", runningMate: "Olutayo Florence Folake", who: "66; on the final list by court order." },
+      {
+        name: "Solomon Adeola", party: "APC", runningMate: "Kudirat Adegunwa-Balogun",
+        who: "Senator for Ogun West, known as Yayi; chairs the Senate Appropriations Committee.",
+        age: 57, from: "Born in Lagos (10 August 1969); family from Ilaro, Ogun West",
+        education: "Accountant; studied at Rufus Giwa Polytechnic.",
+        offices: [
+          { years: "2023–now", role: "Senator for Ogun West; Chairman, Senate Committee on Appropriations" },
+          { years: "2015–2023", role: "Senator for Lagos West" },
+          { years: "2011–2015", role: "Member, House of Representatives; chaired the Public Accounts Committee" },
+          { years: "2003–2011", role: "Member, Lagos House of Assembly; chaired the Finance Committee" },
+        ],
+        pastRuns: ["Won every legislative race he has entered since 2003, in Lagos and then Ogun."],
+        plan: "Campaigns on his \"Oloja Yayi\" market support fund and on constituency projects he says he delivered.",
+        record: [
+          { kind: "note", text: "In 2024 he moved the motion that led to Senator Abdul Ningi's three-month suspension for alleging the budget was padded by about N3.7tn.", source: s("Senate suspends Ningi (PLAC)", "https://placng.org/Legist/?p=3511") },
+          { kind: "concern", text: "BudgIT, a budget watchdog, said Ningi was partly right: about N3.7tn in the 2024 budget had no detailed allocation. Adeola's committee prepared that budget.", source: s("BudgIT backs Ningi (Daily Trust)", "https://dailytrust.com/?p=1410862") },
+          { kind: "note", text: "His office reports more than 250 constituency projects in Ogun West since 2023. This is his own count.", source: s("Adeola's midterm scorecard (ThisDay)", "https://www.thisdaylive.com/2025/06/27/adeolas-midterm-scorecard-key-lawmaking-accomplishments-redefined") },
+        ],
+        sources: [s("Solomon Adeola (Wikipedia)", "https://en.wikipedia.org/wiki/Solomon_Adeola")],
+      },
+      {
+        name: "Jimi Adebisi Lawal", party: "ADC", runningMate: "Olutayo Florence Folake",
+        who: "Long-time Ogun governorship aspirant and ally of former Kaduna governor Nasir El-Rufai.",
+        age: 66,
+        offices: [{ years: "—", role: "Has not held elected office" }],
+        pastRuns: [
+          "2019: came second in the APC primary; sued to disqualify Dapo Abiodun and lost.",
+          "2022: sued over the PDP primary won by Ladi Adebutu; the Federal High Court dismissed the case.",
+          "2026: won one of two rival ADC primaries.",
+        ],
+        record: [
+          { kind: "note", text: "A Federal High Court in Abeokuta declared him the ADC's authentic candidate over Collins Ogundipe, who won a parallel primary.", source: s("Court orders INEC to recognise Lawal (Daily Trust)", "https://dailytrust.com/?p=1932210") },
+          { kind: "note", text: "INEC put him on the final list because of that court order.", source: s("INEC excludes Adebutu; ADC makes list (Blueprint)", "https://blueprint.ng/?p=852259") },
+        ],
+        sources: [s("El-Rufai's ally Lawal emerges Ogun ADC candidate (Vanguard)", "https://www.vanguardngr.com/2026/05/2027-el-rufais-ally-jimi-lawal-emerges-ogun-adc-guber-candidate/")],
+      },
     ],
     sources: [
       s("INEC final list: 13 Ogun governorship candidates (Legit)", "https://www.legit.ng/politics/1735505-inec-releases-final-list-13-ogun-state-governorship-candidates-2027-election/"),
@@ -439,16 +544,47 @@ export const GOV_STATES: GovState[] = [
     seat: "Governor Seyi Makinde is term-limited and is the APM's presidential candidate.",
     notes: ["Another ADC aspirant, Alagbe Gbemileke, is challenging Taofeek Adegoke's candidacy in court."],
     candidates: [
-      { name: "Sharafadeen Alli", party: "APC", runningMate: "Adesoji Adedeji", who: "Former senator, 63." },
-      { name: "Abimbola Adekanmbi", party: "APM", who: "Backed by Governor Makinde." },
+      {
+        name: "Sharafadeen Alli", party: "APC", runningMate: "Adesoji Adedeji",
+        who: "Lawyer; senator for Oyo South since 2023.",
+        age: 63, from: "Ibadan (born 20 April 1963)",
+        education: "Lawyer.",
+        offices: [{ years: "2023–now", role: "Senator for Oyo South" }],
+        pastRuns: [
+          "Earlier in the Labour Party and the PDP.",
+          "2023: won Oyo South for the APC with 111,513 votes; the Court of Appeal upheld his win.",
+          "2026: APC consensus pick, then won the primary.",
+        ],
+        plan: "Full local-government autonomy from 29 May 2027; no more than 30 pupils per class; a 13th-month salary for civil servants.",
+        record: [
+          { kind: "note", text: "Promises to cap classes at 30 pupils and provide free learning materials.", source: s("Alli's education pledges (Guardian)", "https://guardian.ng/?p=2886224") },
+          { kind: "note", text: "Pledges a 13th-month salary and an overhaul of health care.", source: s("Alli pledges 13th-month salary (VON)", "https://von.gov.ng/oyo-2027-alli-pledges-13th-month-salary-health-upgrade-2/") },
+        ],
+        sources: [s("Sharafadeen Alli (Wikipedia)", "https://en.wikipedia.org/wiki/Sharafadeen_Alli")],
+      },
+      {
+        name: "Abimbola Adekanmbi", party: "APM", runningMate: "Muftau Salawu",
+        who: "Chartered accountant; Oyo's finance commissioner under the late Governor Ajimobi; Governor Makinde's chosen successor.",
+        education: "Chartered accountant.",
+        offices: [
+          { years: "2024", role: "Chairman of a state committee, appointed by Governor Makinde" },
+          { years: "Ajimobi era", role: "Oyo Commissioner for Finance and Budget Planning; earlier Deputy Chief of Staff" },
+        ],
+        pastRuns: ["Ran for the Senate earlier in his career; adopted as the APM's consensus candidate in 2026."],
+        plan: "Continue Makinde's Omituntun agenda; pay salaries and pensions regularly.",
+        record: [
+          { kind: "note", text: "Makinde says he nominated Adekanmbi for a ministerial post, but President Tinubu chose Bayo Adelabu instead.", source: s("Makinde: Tinubu chose Adelabu over my nominee (AllAfrica)", "https://allafrica.com/stories/202610120331.html") },
+          { kind: "note", text: "Served in an APC government under Ajimobi before Makinde (PDP, now APM) backed him; Makinde says party colour does not matter.", source: s("Makinde defends choice of successor (Premium Times)", "https://www.premiumtimesng.com/news/top-news/879321-2027-makinde-defends-choice-of-successor-says-party-colour-doesnt-matter.html") },
+        ],
+        sources: [s("APM adopts Adekanmbi (Channels)", "https://www.channelstv.com/?p=1029657")],
+      },
       { name: "Hazeem Gbolarumi", party: "PDP", who: "The PDP's nominee." },
-      { name: "Taofeek Adegoke", party: "ADC", runningMate: "Oladayo Salako", who: "Chartered accountant; candidacy disputed." },
+      { name: "Taofeek Adegoke", party: "ADC", runningMate: "Oladayo Salako", who: "Chartered accountant; his candidacy is disputed in court." },
       { name: "Akim Yusuf", party: "NDC", who: "The NDC's nominee." },
     ],
     sources: [
       s("INEC final list: 16 Oyo governorship candidates (Legit)", "https://www.legit.ng/politics/1735496-inec-final-list-oyo-state-governorship-candidates-2027/"),
       s("Alagbe takes fight to INEC over ADC candidacy (Guardian)", "https://guardian.ng/?p=2907910"),
-      s("Oyo APC unveils Alli (ThisDay)", "https://www.thisdaylive.com/2026/07/02/oyo-2027-adelabu-loses-out-as-apc-unveils-alli-as-guber-candidate/"),
     ],
   },
 ];
