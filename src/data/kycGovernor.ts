@@ -391,7 +391,7 @@ export const GOV_STATES: GovState[] = [
         ],
         pastRuns: ["2023: won with 199,131 votes to Odii's 80,191."],
         record: [
-          { kind: "concern", text: "In 2022 his Assembly removed the deputy speaker and declared three seats vacant after members refused to defect with Umahi; a Federal High Court then sacked him and 15 others for defecting. The ruling was later overtaken by events.", source: s("Parliament Spotlight: Nwifuru (Order Paper)", "https://orderpaper.ng/?p=3412") },
+          { kind: "concern", text: "In 2022 his Assembly removed the deputy speaker and declared three seats vacant after members refused to defect with Umahi; a Federal High Court then sacked him and 15 others for defecting with Umahi; he stayed in office as Speaker.", source: s("Parliament Spotlight: Nwifuru (Order Paper)", "https://orderpaper.ng/?p=3412") },
           { kind: "note", text: "Works Minister Dave Umahi says he will ask the PDP candidate to step down for Nwifuru; Odii's camp refuses.", source: s("Odii vows never to step down (Premium Times)", "https://premiumtimesng.com/news/top-news/915158-2027-ebonyi-pdp-governorship-candidate-vows-never-to-step-down-for-gov-nwifuru.html") },
         ],
         sources: [s("Francis Nwifuru (Wikipedia)", "https://en.wikipedia.org/wiki/Francis_Nwifuru")],
