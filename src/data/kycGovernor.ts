@@ -322,45 +322,137 @@ export const GOV_STATES: GovState[] = [
 
   /* ---------------- South East ---------------- */
   {
-    slug: "abia", state: "Abia", zone: "South East",
-    seat: "Governor Alex Otti (LP) is seeking a second term.",
+    slug: "abia", state: "Abia", zone: "South East", onList: 15,
+    seat: "Governor Alex Otti (LP) is seeking a second term. No Abia governor has ever lost a re-election bid.",
     candidates: [
-      { name: "Alex Otti", party: "LP", incumbent: true, runningMate: "Ikechukwu Emetu", who: "Governor since 2023; former bank managing director." },
-      { name: "Eric Opah", party: "APC", who: "Businessman; won the APC primary with 126,977 votes." },
-      { name: "Kelechi Anosike", party: "PDP", who: "Has not held elected office." },
+      {
+        name: "Alex Otti", party: "LP", incumbent: true, runningMate: "Ikechukwu Emetu",
+        who: "Governor since 2023; economist and former Group Managing Director of Diamond Bank.",
+        age: 61, from: "Isiala Ngwa South LGA (born 18 February 1965)",
+        education: "B.Sc. Economics, First Class (University of Port Harcourt, 1988); MBA (University of Lagos, 1994).",
+        offices: [
+          { years: "2023–now", role: "Governor of Abia State" },
+          { years: "2011–2014", role: "Group Managing Director, Diamond Bank (private sector)" },
+        ],
+        pastRuns: [
+          "2015: APGA candidate for governor; lost.",
+          "2019: APGA candidate for governor; lost.",
+          "2023: won on the Labour Party.",
+        ],
+        plan: "Continue road building, prompt salaries and pensions, and debt reduction.",
+        record: [
+          { kind: "strength", text: "Says 414 road projects (864 km) were completed in three years and state debt fell from N191bn in 2023 to about N60bn by end-2025. These are his government's figures.", source: s("Otti: 414 road projects completed (Gazette)", "https://gazettengr.com/my-administration-completed-414-abia-road-projects-in-three-years-gov-otti/") },
+          { kind: "strength", text: "Salaries and pensions are now paid on or before the 28th of each month, after years of arrears.", source: s("Why Otti's re-election bid may be hard to stop (Vanguard)", "https://www.vanguardngr.com/?p=2818043") },
+          { kind: "concern", text: "The NBS put Abia's unemployment rate at 18.7% in 2023, and some workers say they earn less than the new minimum wage.", source: s("Abia 2027: 14 men, one woman (ThisDay)", "https://www.thisdaylive.com/2026/11/14/abia-202714-men-one-woman-one-government-house/") },
+        ],
+        sources: [s("Meet the Governor (Abia State Government)", "https://abiastate.gov.ng/?p=425")],
+      },
+      {
+        name: "Eric Opah", party: "APC",
+        who: "Businessman; founder of Fortune Global Shipping and Logistics.",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: ["2026: won the APC primary with 126,977 votes, beating former minister Henry Ikoh (5,905)."],
+        plan: "Industrialisation and job creation.",
+        record: [
+          { kind: "note", text: "Some Abia APC groups rejected his win as an imposition and claimed Ikoh had won; the state party says those claims are unfounded.", source: s("Abia APC defends Opah's emergence (Legit)", "https://www.legit.ng/politics/1715818-27-election-abia-apc-defends-eric-opahs-emergence-guber-candidate/") },
+          { kind: "note", text: "A founding APC member says Opah previously praised Governor Otti's administration.", source: s("Opah's choice unsettles founding member (Guardian)", "https://guardian.ng/politics/eric-opahs-choice-as-abia-apc-guber-candidate-unsettles-founding-member/") },
+        ],
+        sources: [s("Businessman clinches Abia APC ticket (Premium Times)", "https://www.premiumtimesng.com/news/top-news/881856-2027-businessman-clinches-abia-apc-governorship-ticket.html")],
+      },
+      {
+        name: "Kelechi Anosike", party: "PDP",
+        who: "Lawyer, businessman and academic with a PhD in property law; a PDP member since 2005.",
+        education: "PhD, Property Law.",
+        offices: [{ years: "—", role: "Has not held elected office" }],
+        pastRuns: ["2026: the PDP's candidate."],
+        plan: "A \"people-centred\" reform of governance.",
+        record: [
+          { kind: "note", text: "Says he has served on PDP committees since 2005 and is not a political newcomer.", source: s("Anosike seeks to redefine governance (ThisDay)", "https://www.thisdaylive.com/2026/06/12/2027-anosike-seeks-to-redefine-governance-in-abia/") },
+        ],
+      },
       { name: "Kalu Kalu Agu", party: "ADC", runningMate: "Alozie Ogadinma Darlington", who: "The ADC's nominee." },
+      { name: "Ndubuisi Iroetugo Ogah", party: "NDC", who: "The NDC's nominee." },
     ],
-    sources: [APC_WINNERS, ADC_LIST, INEC_LIST],
+    sources: [s("Abia 2027: 14 men, one woman (ThisDay)", "https://www.thisdaylive.com/2026/11/14/abia-202714-men-one-woman-one-government-house/")],
   },
   {
     slug: "ebonyi", state: "Ebonyi", zone: "South East", onList: 12,
     seat: "Governor Francis Nwifuru (APC) is seeking a second term.",
+    notes: ["Reports differ on the ADC's candidate: the party's national list named Ukpai Mba Udeh, while a state consensus named Oriji Tobias Nnabuike."],
     candidates: [
-      { name: "Francis Nwifuru", party: "APC", incumbent: true, who: "Governor since 2023; the APC's consensus candidate." },
-      { name: "Ifeanyi Odii", party: "PDP", who: "His main challenger in 2023." },
-      { name: "Oriji Tobias Nnabuike", party: "ADC", who: "Emerged by consensus in the Ebonyi ADC." },
+      {
+        name: "Francis Nwifuru", party: "APC", incumbent: true, runningMate: "Patricia Obila",
+        who: "Governor since 2023; Speaker of the Ebonyi Assembly 2015–2023 and an ally of former governor Dave Umahi.",
+        age: 51, from: "Oferekpe Agbaja, Izzi LGA (born 25 February 1975)",
+        offices: [
+          { years: "2023–now", role: "Governor of Ebonyi State" },
+          { years: "2015–2023", role: "Speaker, Ebonyi State House of Assembly" },
+          { years: "2011–2023", role: "Member, Ebonyi Assembly (Izzi West)" },
+        ],
+        pastRuns: ["2023: won with 199,131 votes to Odii's 80,191."],
+        record: [
+          { kind: "concern", text: "In 2022 his Assembly removed the deputy speaker and declared three seats vacant after members refused to defect with Umahi; a Federal High Court then sacked him and 15 others for defecting. The ruling was later overtaken by events.", source: s("Parliament Spotlight: Nwifuru (Order Paper)", "https://orderpaper.ng/?p=3412") },
+          { kind: "note", text: "Works Minister Dave Umahi says he will ask the PDP candidate to step down for Nwifuru; Odii's camp refuses.", source: s("Odii vows never to step down (Premium Times)", "https://premiumtimesng.com/news/top-news/915158-2027-ebonyi-pdp-governorship-candidate-vows-never-to-step-down-for-gov-nwifuru.html") },
+        ],
+        sources: [s("Francis Nwifuru (Wikipedia)", "https://en.wikipedia.org/wiki/Francis_Nwifuru")],
+      },
+      {
+        name: "Ifeanyi Odii", party: "PDP",
+        who: "Businessman; founder and chairman of Orient Global Group. Runner-up in 2023.",
+        from: "Onicha LGA",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: ["2023: PDP candidate; second with 80,191 votes."],
+        record: [
+          { kind: "note", text: "Accuses Nwifuru's government of deepening poverty. That is an opponent's claim.", source: s("Nwifuru impoverished Ebonyi people, says Odii (Sahara Reporters)", "https://saharareporters.com/2026/08/27/governor-nwifuru-impoverished-ebonyi-people-has-no-achievements-show-pdp-candidate") },
+        ],
+      },
+      { name: "Oriji Tobias Nnabuike", party: "ADC", who: "Named by consensus in the Ebonyi ADC; see the note above." },
+      { name: "Boniface Nwofe", party: "NDC", who: "The NDC's nominee." },
     ],
-    sources: [
-      s("INEC clears 12 governorship candidates in Ebonyi (Blueprint)", "https://blueprint.ng/?p=852497"),
-      s("Ebonyi ADC candidate emerges by consensus (BusinessDay)", "https://businessday.ng/life/article/2027-ebonyi-adc-gubernatorial-candidate-emerges-through-consensus-2/"),
-      INEC_EC9,
-    ],
+    sources: [s("INEC clears 12 governorship candidates in Ebonyi (Blueprint)", "https://blueprint.ng/?p=852497"), INEC_EC9],
   },
   {
     slug: "enugu", state: "Enugu", zone: "South East", onList: 15,
     seat: "Governor Peter Mbah is seeking a second term, now on the APC after leaving the PDP in October 2025.",
     notes: ["The NDC is split; a faction named Prof. James Ene-Nwannaji in a parallel primary."],
     candidates: [
-      { name: "Peter Mbah", party: "APC", incumbent: true, who: "Governor since 2023, elected on the PDP." },
-      { name: "Uche Nnaji", party: "PDP", who: "Former Minister of Innovation, Science and Technology. Faces a pending criminal case over alleged certificate forgery, an allegation not yet decided." },
-      { name: "Ocho Obodoeze", party: "ADC", who: "Relatively new to politics; the ADC says his name is on INEC's portal." },
+      {
+        name: "Peter Mbah", party: "APC", incumbent: true, runningMate: "Ifeanyi Ossai",
+        who: "Governor since 2023; maritime lawyer and founder of Pinnacle Oil and Gas.",
+        age: 54, from: "Owo, Nkanu East LGA (born 17 March 1972)",
+        education: "LLB (University of East London); lawyer and financial analyst.",
+        offices: [
+          { years: "2023–now", role: "Governor of Enugu State" },
+          { years: "2003–2007", role: "Chief of Staff, then Commissioner for Finance, under Governor Chimaroke Nnamani" },
+        ],
+        pastRuns: ["2023: won on the PDP; the Supreme Court upheld his election."],
+        record: [
+          { kind: "strength", text: "Promised pipe-borne water in Enugu within 180 days; water is now flowing, per reporting.", source: s("Mbah: still a disruptive innovator (ThisDay)", "https://thisdaylive.com/index.php/2024/03/19/gov-peter-mbah-still-a-disruptive-innovator-at-52") },
+          { kind: "note", text: "NYSC said in 2023 that it had not issued his discharge certificate. A Federal High Court ruled the certificate genuine and awarded him N5m against NYSC; the tribunal and Supreme Court dismissed the forgery claim.", source: s("Court affirms authenticity of Mbah's certificate (TheCable)", "https://www.thecable.ng/just-in-court-affirms-authenticity-of-mbahs-nysc-certificate/") },
+          { kind: "concern", text: "In October 2026 the ADC candidate petitioned the police asking for a fresh investigation of the certificate. This is an allegation.", source: s("ADC hopeful petitions IGP over Mbah's certificate (Guardian)", "https://guardian.ng/?p=2950596") },
+        ],
+        sources: [s("Peter Mbah (Wikipedia)", "https://en.wikipedia.org/wiki/Peter_Mbah")],
+      },
+      {
+        name: "Uche Nnaji", party: "PDP",
+        who: "Former Minister of Innovation, Science and Technology; resigned in 2025 amid a certificate-forgery scandal.",
+        offices: [{ years: "2023–2025", role: "Minister of Innovation, Science and Technology" }],
+        pastRuns: ["Moved from the APC to the PDP in 2026 to run for governor."],
+        record: [
+          { kind: "concern", text: "The University of Nigeria, Nsukka disowned the degree he presented, and NYSC said it had no record of his certificate. He resigned as minister.", source: s("Nnaji in certificates forgery scandal (ThisDay)", "https://www.thisdaylive.com/2025/10/06/science-minister-uche-nnaji-in-messy-certificates-forgery-scandal") },
+          { kind: "concern", text: "ICPC is prosecuting him; in October 2026 an ICPC witness told the court NYSC and UNN had disowned his certificates. The trial is ongoing and he has not been convicted.", source: s("ICPC witness tells court (ThisDay)", "https://www.thisdaylive.com/2026/10/28/nysc-unn-disowned-ex-minister-uche-nnajis-certificates-icpc-witness-tells-court/") },
+          { kind: "note", text: "Nnaji accuses Governor Mbah of sponsoring the allegations; the Enugu government denies it.", source: s("Carry your cross, Enugu govt tells Nnaji (Premium Times)", "https://www.premiumtimesng.com/regional/ssouth-east/826396-forgery-scandal-carry-your-cross-enugu-govt-tells-minister-uche-nnaji.html") },
+        ],
+        sources: [s("Nnaji emerges PDP candidate (Guardian)", "https://guardian.ng/?p=2846882")],
+      },
+      {
+        name: "Ocho Obodoeze", party: "ADC", runningMate: "Eze Arinze Christopher",
+        who: "Relatively new to politics; the ADC says his name is on INEC's portal.",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        sources: [s("ADC affirms Obodoeze (Sahara Reporters)", "https://saharareporters.com/2026/08/18/2027-adc-affirms-obodoeze-enugu-governorship-candidate-names-uploaded-inec-portal")],
+      },
     ],
-    sources: [
-      s("Gov Mbah, 14 others set for Enugu race (Gazette)", "https://gazettengr.com/?p=498422"),
-      s("Nnaji emerges PDP candidate for Enugu (Guardian)", "https://guardian.ng/?p=2846882"),
-      s("Leadership on INEC's final list and the forgery case", "https://leadership.ng/?p=725975"),
-      s("ADC affirms Obodoeze (Sahara Reporters)", "https://saharareporters.com/2026/08/18/2027-adc-affirms-obodoeze-enugu-governorship-candidate-names-uploaded-inec-portal"),
-    ],
+    sources: [s("Gov Mbah, 14 others set for Enugu race (Gazette)", "https://gazettengr.com/?p=498422")],
   },
 
   /* ---------------- South South ---------------- */
