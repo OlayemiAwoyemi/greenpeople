@@ -245,7 +245,5 @@ const PRESIDENT: Race = {
 };
 
 export const RACES: Race[] = [PRESIDENT];
-export const COMING = [
-  { title: "Senate", note: "Major candidates for all 109 seats, state by state, starting with Osun." },
-  { title: "House of Representatives", note: "Major candidates for the 360 seats, after the Senate." },
+export const COMING: { title: string; note: string }[] = [
 ];
