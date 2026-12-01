@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import Navbar from "@/components/Navbar";
 import GreenFooter from "@/components/GreenFooter";
 import { Reveal } from "@/components/sky/Reveal";
-import { ZONES } from "@/data/kycGovernor";
+import { GOV_DATE, ZONES } from "@/data/kycGovernor";
+import { ASM_SOURCES, ASM_STATES, type AsmConstituency } from "@/data/kycAssembly";
 import { SEN_DATE } from "@/data/kycSenate";
 import { REP_SOURCES, REP_STATES } from "@/data/kycReps";
 import { Method, Sources, useBase, usePageMeta } from "./KnowYourCandidates";
@@ -94,6 +95,96 @@ export const KycRepState = () => {
           </section>
         ))}
         <div className="mt-8"><Sources list={REP_SOURCES} /></div>
+      </main>
+      <GreenFooter />
+    </div>
+  );
+};
+
+/* ---------- state houses of assembly ---------- */
+
+export const KycAsmHub = () => {
+  const base = useBase();
+  usePageMeta("State Assembly 2027: know your candidates | Green People", `The APC, ADC, NDC and PDP State House of Assembly candidates in ${ASM_STATES.length} states, voting on ${GOV_DATE}.`);
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      <main className="pt-28 pb-20 max-w-5xl mx-auto px-5">
+        <Link to={base} className="inline-flex items-center gap-2 text-sm text-olive hover:underline"><FontAwesomeIcon icon={faArrowLeft} className="w-3 h-3" /> All races</Link>
+        <Reveal>
+          <p className="mt-4 eyebrow">Know Your Candidates · {GOV_DATE}</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">State House of Assembly</h1>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">{ASM_STATES.reduce((n, s) => n + s.seats, 0)} constituencies in {ASM_STATES.length} states. Pick your state, then search for your constituency.</p>
+        </Reveal>
+        {ZONES.map((z) => (
+          <section key={z} className="mt-10">
+            <h2 className="eyebrow">{z}</h2>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {ASM_STATES.filter((s) => s.zone === z).map((s) => (
+                <Link key={s.slug} to={`${base}/assembly/${s.slug}`} className="glass block p-4 hover:bg-white/70 transition-colors">
+                  <p className="text-lg font-bold text-foreground">{s.state}</p>
+                  <p className="mt-1 text-sm text-foreground/70">{s.seats} seats · {s.candidates} candidates</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p className="mt-10 text-sm text-foreground/70">Borno is not on INEC's published final list for State Assembly; the FCT has no State Assembly.</p>
+        <div className="mt-6"><Method /></div>
+        <div className="mt-6"><Sources list={ASM_SOURCES} /></div>
+      </main>
+      <GreenFooter />
+    </div>
+  );
+};
+
+export const KycAsmState = () => {
+  const base = useBase();
+  const { slug } = useParams();
+  const s = ASM_STATES.find((x) => x.slug === slug);
+  const [list, setList] = useState<AsmConstituency[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [q, setQ] = useState("");
+  usePageMeta(s ? `${s.state} State Assembly 2027: know your candidates | Green People` : "Know Your Candidates", s ? `State House of Assembly candidates in ${s.state}, ${GOV_DATE}.` : "");
+  useEffect(() => {
+    if (!s) return;
+    setList(null);
+    setFailed(false);
+    fetch(`/kyc/assembly/${s.slug}.json`).then((r) => (r.ok ? r.json() : Promise.reject())).then(setList).catch(() => setFailed(true));
+  }, [s]);
+  if (!s) return <Navigate to={`${base}/assembly`} replace />;
+  const term = q.trim().toLowerCase();
+  const shown = list?.filter((c) => !term || c.name.toLowerCase().includes(term)) ?? [];
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      <main className="pt-28 pb-20 max-w-5xl mx-auto px-5">
+        <Link to={`${base}/assembly`} className="inline-flex items-center gap-2 text-sm text-olive hover:underline"><FontAwesomeIcon icon={faArrowLeft} className="w-3 h-3" /> All states</Link>
+        <Reveal>
+          <p className="mt-4 eyebrow">State House of Assembly · {s.zone} · {GOV_DATE}</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{s.state}</h1>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">The candidates of the four biggest parties in each of the {s.seats} constituencies, from INEC's final list. Ages are as INEC lists them.</p>
+        </Reveal>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your constituency" aria-label="Search constituencies"
+          className="mt-6 w-full max-w-md rounded-xl border border-deep/15 bg-white/70 px-4 py-3 text-base outline-none focus:border-olive" />
+        {failed && <p className="mt-6 text-foreground/70">Couldn't load this state's list. Please refresh.</p>}
+        {!list && !failed && <p className="mt-6 text-foreground/60">Loading…</p>}
+        {list && !shown.length && <p className="mt-6 text-foreground/70">No constituency matches that.</p>}
+        {shown.map((c) => (
+          <section key={c.name} className="mt-6 glass p-5 sm:p-6">
+            <h2 className="text-xl font-bold text-foreground">{c.name}</h2>
+            <p className="mt-1 text-sm text-foreground/60">{c.total} candidates on the ballot</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {c.candidates.map((x) => (
+                <li key={x.party + x.name} className="rounded-xl bg-white/50 p-3">
+                  <p className="eyebrow">{x.party}</p>
+                  <p className="mt-1 font-semibold text-foreground">{x.name}{x.age ? <span className="font-normal text-foreground/60"> · {x.age}</span> : null}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <div className="mt-8"><Sources list={ASM_SOURCES} /></div>
       </main>
       <GreenFooter />
     </div>
