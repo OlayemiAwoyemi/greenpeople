@@ -5,7 +5,7 @@
  */
 import type { Source } from "@/data/electionMatters";
 
-export type AsmCandidate = { party: string; name: string; age?: number };
+export type AsmCandidate = { party: string; name: string; age?: number; gender?: string; education?: string; disability?: string };
 export type AsmConstituency = { name: string; total: number; candidates: AsmCandidate[] };
 export type AsmState = { slug: string; state: string; zone: string; seats: number; candidates: number };
 

@@ -11,6 +11,14 @@ import { SEN_DATE } from "@/data/kycSenate";
 import { REP_SOURCES, REP_STATES } from "@/data/kycReps";
 import { Method, Sources, useBase, usePageMeta } from "./KnowYourCandidates";
 
+type Basic = { age?: number; gender?: string; education?: string; disability?: string };
+const Facts = ({ x }: { x: Basic }) => (
+  <>
+    <p className="mt-1 text-sm text-foreground/65">{[x.age && `Age ${x.age}`, x.gender === "F" ? "Female" : x.gender === "M" ? "Male" : null, x.disability].filter(Boolean).join(" · ")}</p>
+    {x.education && <p className="mt-1 text-[13px] text-foreground/60"><span className="font-semibold">Qualifications filed with INEC:</span> {x.education}</p>}
+  </>
+);
+
 export const KycRepHub = () => {
   const base = useBase();
   const [q, setQ] = useState("");
@@ -77,7 +85,7 @@ export const KycRepState = () => {
         <Reveal>
           <p className="mt-4 eyebrow">House of Representatives · {s.zone} · {SEN_DATE}</p>
           <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{s.state}</h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">The candidates of the four biggest parties in each federal constituency, from INEC's final list. Ages are as INEC lists them.</p>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">The candidates of the four biggest parties in each federal constituency, from INEC's final list. Age, gender and qualifications are as the candidates filed them with INEC.</p>
         </Reveal>
         {s.constituencies.map((c) => (
           <section key={c.name} id={encodeURIComponent(c.name)} className="mt-8 glass p-5 sm:p-6 scroll-mt-28">
@@ -87,7 +95,8 @@ export const KycRepState = () => {
               {c.candidates.map((x) => (
                 <li key={x.party + x.name} className="rounded-xl bg-white/50 p-3">
                   <p className="eyebrow">{x.party}</p>
-                  <p className="mt-1 font-semibold text-foreground">{x.name}{x.age ? <span className="font-normal text-foreground/60"> · {x.age}</span> : null}</p>
+                  <p className="mt-1 font-semibold text-foreground">{x.name}</p>
+                  <Facts x={x} />
                   {x.note && <p className="mt-1 text-sm text-foreground/75">{x.note}</p>}
                 </li>
               ))}
@@ -163,7 +172,7 @@ export const KycAsmState = () => {
         <Reveal>
           <p className="mt-4 eyebrow">State House of Assembly · {s.zone} · {GOV_DATE}</p>
           <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{s.state}</h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">The candidates of the four biggest parties in each of the {s.seats} constituencies, from INEC's final list. Ages are as INEC lists them.</p>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">The candidates of the four biggest parties in each of the {s.seats} constituencies, from INEC's final list. Age, gender and qualifications are as the candidates filed them with INEC.</p>
         </Reveal>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your constituency" aria-label="Search constituencies"
           className="mt-6 w-full max-w-md rounded-xl border border-deep/15 bg-white/70 px-4 py-3 text-base outline-none focus:border-olive" />
@@ -178,7 +187,8 @@ export const KycAsmState = () => {
               {c.candidates.map((x) => (
                 <li key={x.party + x.name} className="rounded-xl bg-white/50 p-3">
                   <p className="eyebrow">{x.party}</p>
-                  <p className="mt-1 font-semibold text-foreground">{x.name}{x.age ? <span className="font-normal text-foreground/60"> · {x.age}</span> : null}</p>
+                  <p className="mt-1 font-semibold text-foreground">{x.name}</p>
+                  <Facts x={x} />
                 </li>
               ))}
             </ul>
