@@ -472,6 +472,7 @@ export const ProfileBox = ({ p }: { p?: Profile }) =>
         {p.born && <div><dt className="inline font-semibold">Born: </dt><dd className="inline">{p.born}</dd></div>}
         {p.from && <div><dt className="inline font-semibold">From: </dt><dd className="inline">{p.from}</dd></div>}
         {p.background && <div><dt className="inline font-semibold">Background: </dt><dd className="inline">{p.background}</dd></div>}
+        {p.education && <div><dt className="inline font-semibold">Education: </dt><dd className="inline">{p.education}</dd></div>}
       </dl>
       {p.offices?.length ? <ul className="mt-2 list-disc pl-5">{p.offices.map((o) => <li key={o}>{o}</li>)}</ul> : null}
       {p.record?.length ? <><p className="mt-2 font-semibold">On the record</p><ul className="list-disc pl-5">{p.record.map((r) => <li key={r}>{r}</li>)}</ul></> : null}
