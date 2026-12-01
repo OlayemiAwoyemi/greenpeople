@@ -247,87 +247,186 @@ export const GOV_STATES: GovState[] = [
   /* ---------------- North East ---------------- */
   {
     slug: "adamawa", state: "Adamawa", zone: "North East",
-    seat: "Governor Ahmadu Fintiri is term-limited.",
-    notes: ["The ADC ticket is disputed."],
+    seat: "Governor Ahmadu Fintiri is term-limited; he left the PDP for the APC in 2026.",
+    notes: ["The ADC replaced its primary winner, Engineer Umar Suleiman, with Modibbo Hammantukur Ribadu; the switch is disputed."],
     candidates: [
-      { name: "Ahmed Tijjani Galadima Aminu", party: "APC", who: "Won the APC primary with 414,444 votes." },
-      { name: "Aishatu Dahiru Binani", party: "NDC", who: "Former senator; the APC's 2023 governorship candidate." },
-      { name: "Modibbo Hammantukur Ribadu", party: "ADC", runningMate: "Kevin Iliya Aguwa", who: "The ADC's nominee; the ticket is disputed." },
+      {
+        name: "Ahmed Tijjani Galadima", party: "APC",
+        who: "Former Executive Secretary of the Petroleum Technology Development Fund (PTDF).",
+        offices: [{ years: "Earlier", role: "Executive Secretary, Petroleum Technology Development Fund" }],
+        pastRuns: ["2026: won the APC primary with 414,444 votes after three rivals stepped down for him."],
+        record: [
+          { kind: "note", text: "Seen as a strong contender because he has state and federal government backing, including Governor Fintiri, who joined the APC.", source: s("Six candidates eye Adamawa governorship (WithinNigeria)", "https://www.withinnigeria.com/2026/10/18/2027-six-candidates-eye-adamawa-governorship-amid-political-realignments/") },
+          { kind: "note", text: "A rival APC aspirant, Abdulrahman Haske, disputed the primary and left to run on the APM.", source: s("Six candidates eye Adamawa governorship (WithinNigeria)", "https://www.withinnigeria.com/2026/10/18/2027-six-candidates-eye-adamawa-governorship-amid-political-realignments/") },
+        ],
+        sources: [s("APC uploads final governorship list (Legit)", "https://www.legit.ng/politics/1722078-apc-takes-final-decisions-crisis-rocking-guber-primaries-4-states/")],
+      },
+      {
+        name: "Aishatu Dahiru Binani", party: "NDC",
+        who: "Civil engineer and former senator; the APC's 2023 candidate, who came close to unseating Fintiri.",
+        offices: [
+          { years: "2019–2023", role: "Senator for Adamawa Central" },
+          { years: "2011–2015", role: "Member, House of Representatives (Yola North/Yola South/Girei)" },
+        ],
+        pastRuns: ["2023: APC candidate; lost to Fintiri after a disputed, inconclusive count.", "2026: NDC candidate."],
+        record: [
+          { kind: "note", text: "In 2023 she won the APC ticket over Nuhu Ribadu and former governor Bindow, then ran Fintiri close.", source: s("How Fintiri's 'loss' rejigs Adamawa (Guardian)", "https://guardian.ng/?p=2852821") },
+        ],
+      },
+      {
+        name: "Modibbo Hammantukur Ribadu", party: "ADC", runningMate: "Kevin Iliya Aguwa",
+        who: "Public finance administrator; pioneer director and CEO of the Nigerian Financial Intelligence Unit.",
+        offices: [{ years: "Earlier", role: "Pioneer Director/CEO, Nigerian Financial Intelligence Unit" }],
+        pastRuns: ["2026: named ADC candidate in place of the primary winner."],
+        sources: [s("INEC final list; ADC replaces Adamawa candidate (Leadership)", "https://leadership.ng/?p=725843")],
+      },
+      {
+        name: "Abdulrahman Bashir Haske", party: "APM",
+        who: "Businessman in oil services, agriculture, IT and logistics (AA&R Investment Group), about 36.",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: ["2026: lost the APC primary, disputed it, and moved to the APM."],
+        plan: "A N300bn agriculture plan under his \"ADAMAWA First\" agenda.",
+        sources: [s("35-year-old Haske declares, unveils N300bn agro plan (Guardian)", "https://guardian.ng/news/35-year-old-haske-declares-for-adamawa-governorship-unveils-n300bn-agro-plan/")],
+      },
+      { name: "Elisha Abbo", party: "LP", who: "Former senator for Adamawa North (2019–2023)." },
     ],
-    sources: [
-      s("APC finalises Adamawa, Bauchi, Kwara, Oyo tickets (Legit)", "https://www.legit.ng/politics/1722078-apc-takes-final-decisions-crisis-rocking-guber-primaries-4-states/"),
-      s("ADC governorship candidates, September list (Premium Times)", "https://www.premiumtimesng.com/?p=907566"),
-      ADC_LIST,
-    ],
+    sources: [s("Fintiri's exit sets stage for tight race (Premium Times)", "https://premiumtimesng.com/investigationspecial-reports/915944-2027-fintiris-exit-atiku-ribadus-interests-set-stage-for-tight-adamawa-governorship-race.html")],
   },
   {
-    slug: "bauchi", state: "Bauchi", zone: "North East", onList: 15,
-    seat: "Governor Bala Mohammed is term-limited.",
-    notes: ["Four party candidates, including those of the SDP and NNPP, were left off INEC's final list."],
+    slug: "bauchi", state: "Bauchi", zone: "North East", onList: 19,
+    seat: "Governor Bala Mohammed is term-limited; he left the PDP for the APM and backs Yakubu Adamu.",
     candidates: [
-      { name: "Mohammed Abubakar", party: "APC", who: "Former governor of Bauchi (2015–2019)." },
-      { name: "Adamu Usman Ahmed", party: "PDP", runningMate: "Alin Bababa Abdulkadir", who: "The PDP's nominee." },
+      {
+        name: "Mohammed Abdullahi Abubakar", party: "APC",
+        who: "Senior Advocate; governor of Bauchi 2015–2019, when he lost re-election to Bala Mohammed.",
+        offices: [{ years: "2015–2019", role: "Governor of Bauchi State" }],
+        pastRuns: [
+          "2015: won the governorship on the APC.",
+          "2019: lost re-election to Bala Mohammed (PDP).",
+          "2026: won the APC primary with 57,517 votes, beating ex-Foreign Minister Yusuf Tuggar and five others.",
+        ],
+        record: [
+          { kind: "note", text: "ThisDay reports that in 2023 his supporters backed Bala Mohammed against the APC's own candidate.", source: s("Peculiarities of Bauchi politics (ThisDay)", "https://www.thisdaylive.com/2026/06/30/peculiarities-of-bauchi-state-politics/") },
+        ],
+        sources: [s("Former governor clinches Bauchi APC ticket (Premium Times)", "https://www.premiumtimesng.com/news/top-news/882136-former-governor-clinches-bauchi-apc-ticket-defeats-ex-minister-others.html")],
+      },
+      {
+        name: "Yakubu Adamu", party: "APM",
+        who: "Former Bauchi Commissioner for Finance; Governor Bala Mohammed's chosen successor.",
+        offices: [{ years: "Earlier", role: "Bauchi Commissioner for Finance" }],
+        pastRuns: ["2026: the APM's candidate."],
+        record: [
+          { kind: "note", text: "No Bauchi governor has installed a chosen successor since 1999; Bala Mohammed is attempting it.", source: s("Bauchi 2027: power shift agitation (Newstimes)", "https://newstimes.com.ng/2026/06/bauchi-2027-power-shift-agitation-party-crises-define-governorship-race/") },
+        ],
+        sources: [s("Bauchi 2027: APC's path back to power (Blueprint)", "https://blueprint.ng/?p=849712")],
+      },
       { name: "Halliru Dauda Jika", party: "ADC", who: "Former senator." },
+      { name: "Usman Adamu Sufi", party: "PDP", who: "Julius Berger board member; candidate of the PDP faction backed by Nyesom Wike." },
+      { name: "Ibrahim Kashim Mohammed", party: "NDC", who: "Former Secretary to the Bauchi State Government." },
     ],
-    sources: [
-      s("APC finalises Adamawa, Bauchi, Kwara, Oyo tickets (Legit)", "https://www.legit.ng/politics/1722078-apc-takes-final-decisions-crisis-rocking-guber-primaries-4-states/"),
-      s("PDP, NDC candidates dropped by INEC and why (Legit)", "https://www.legit.ng/politics/1735477-full-list-pdp-ndc-governorship-candidates-dropped-by-inec-why/"),
-      ADC_LIST,
-    ],
+    sources: [s("INEC lists 19 for Bauchi (Leadership)", "https://leadership.ng/?p=687249")],
   },
   {
     slug: "borno", state: "Borno", zone: "North East",
     seat: "Governor Babagana Zulum (APC) is term-limited and backs Mustapha Gubio.",
-    notes: ["An ADC faction recognises Attom Magira instead; the case is in court."],
+    notes: ["An ADC faction recognises Attom Magira instead of Babagana Buhari; the case is in court."],
     candidates: [
-      { name: "Mustapha Gubio", party: "APC", who: "Engineer and former commissioner for works; Governor Zulum's pick." },
+      {
+        name: "Mustapha Gubio", party: "APC",
+        who: "Engineer; Zulum's Commissioner for Works and Housing, and for Reconstruction, Rehabilitation and Resettlement.",
+        offices: [{ years: "Until 2026", role: "Borno Commissioner for Works and Housing" }],
+        pastRuns: ["2026: APC consensus candidate, affirmed unopposed with Vice President Shettima present."],
+        plan: "Continue Zulum's development agenda.",
+        record: [
+          { kind: "note", text: "Zulum said he \"anointed\" Gubio; analysts said the move tested the Vice President's influence in Borno.", source: s("Zulum's Gubio endorsement reshapes succession (Premium Times)", "https://www.premiumtimesng.com/regional/nnorth-east/875931-borno-2027-zulums-gubio-endorsement-reshapes-apc-succession-raises-questions-over-shettimas-influence.html") },
+        ],
+        sources: [s("Shettima leads party to Borno primary (State House)", "https://statehouse.gov.ng/vp-shettima-leads-party-members-to-borno-apc-guber-primary-as-gubio-emerges-candidate/")],
+      },
       { name: "Babagana Buhari", party: "ADC", runningMate: "Mamman Dauda", who: "Won the ADC primary with 71,867 votes; little known in Borno politics before, per BusinessDay." },
     ],
-    sources: [
-      s("APC adopts Gubio as Borno consensus candidate (Vanguard)", "https://www.vanguardngr.com/2026/05/apc-adopts-gubio-as-consensus-governorship-candidate-in-borno/"),
-      s("Babagana Buhari clinches Borno ADC ticket (BusinessDay)", "https://businessday.ng/?p=1138223"),
-      s("Borno ADC faction recognises Magira (Daily Trust)", "https://dailytrust.com/?p=1961478"),
-    ],
+    sources: [s("Babagana Buhari clinches Borno ADC ticket (BusinessDay)", "https://businessday.ng/?p=1138223")],
   },
   {
     slug: "gombe", state: "Gombe", zone: "North East", onList: 16,
     seat: "Governor Inuwa Yahaya (APC) is term-limited.",
-    notes: ["No PDP candidate is on the final list: Isa Pantami, who won a court-ordered rerun primary, was omitted. INEC gave no reason in the list."],
+    notes: ["INEC left Isa Pantami off its 10 October list, then cleared him on 28–29 October after he petitioned."],
     candidates: [
-      { name: "Jamilu Isyaku Gwamna", party: "APC", who: "The APC's consensus pick, backed by Governor Yahaya." },
+      {
+        name: "Jamilu Isyaku Gwamna", party: "APC",
+        who: "Former managing director of Kano Electricity Distribution Company (KEDCO); Governor Yahaya's consensus pick.",
+        offices: [{ years: "Earlier", role: "Managing Director, Kano Electricity Distribution Company" }],
+        pastRuns: ["2018 and 2022: sought the PDP governorship ticket.", "2026: APC consensus candidate, then won the primary."],
+        record: [
+          { kind: "note", text: "Pantami called the APC consensus that produced Gwamna a \"coronation\" and left the party.", source: s("Court nullifies Pantami's ticket (Daily Trust)", "https://dailytrust.com/?p=1956866") },
+        ],
+        sources: [s("APC picks consensus candidates for Gombe (Premium Times)", "https://www.premiumtimesng.com/news/top-news/876703-apc-picks-consensus-candidates-for-2027-gombe-elections.html")],
+      },
+      {
+        name: "Isa Ali Pantami", party: "PDP",
+        who: "Professor and Islamic cleric; former Minister of Communications and Digital Economy under President Buhari.",
+        offices: [{ years: "2019–2023", role: "Minister of Communications and Digital Economy" }],
+        pastRuns: ["2026: left the APC after its consensus went to Gwamna; won a court-ordered PDP rerun primary."],
+        record: [
+          { kind: "note", text: "A Federal High Court voided his first PDP nomination on 24 September 2026; he won the rerun, was left off INEC's list, and was then cleared by INEC.", source: s("Pantami's bid: defection, court battles, INEC U-turn (Leadership)", "https://leadership.ng/pantamis-gombe-governorship-bid-defection-court-battles-inec-u-turn/") },
+        ],
+      },
       { name: "Bala Bello Tinka", party: "ADC", who: "The ADC's nominee." },
-      { name: "Babayo Ardo Kumo", party: "NDC", who: "The NDC's nominee on the final list." },
+      { name: "Babayo Ardo Kumo", party: "NDC", who: "The NDC's nominee." },
     ],
-    sources: [
-      s("INEC lists 16 for Gombe, omits PDP's Pantami (Premium Times)", "https://premiumtimesng.com/regional/nnorth-east/916020-inec-lists-16-candidates-for-gombe-governorship-race-omits-pdps-pantami.html"),
-      s("APC picks consensus candidates for Gombe (Premium Times)", "https://www.premiumtimesng.com/news/top-news/876703-apc-picks-consensus-candidates-for-2027-gombe-elections.html"),
-      DROPPED,
-    ],
+    sources: [s("INEC lists 16 for Gombe (Premium Times)", "https://premiumtimesng.com/regional/nnorth-east/916020-inec-lists-16-candidates-for-gombe-governorship-race-omits-pdps-pantami.html")],
   },
   {
     slug: "taraba", state: "Taraba", zone: "North East", onList: 19,
     seat: "Governor Agbu Kefas is seeking a second term, now on the APC after leaving the PDP.",
     candidates: [
-      { name: "Agbu Kefas", party: "APC", incumbent: true, who: "Governor since 2023, elected on the PDP; beat Mu'azu Jaji Sambo in the APC primary." },
-      { name: "Emmanuel Bwacha", party: "PDP", who: "Former senator; the APC's candidate in 2023." },
+      {
+        name: "Agbu Kefas", party: "APC", incumbent: true,
+        who: "Governor since 2023; retired army lieutenant-colonel after 21 years' service; former Taraba PDP chairman.",
+        age: 56, from: "Wukari (born 12 November 1970)",
+        offices: [
+          { years: "2023–now", role: "Governor of Taraba State" },
+          { years: "2020–2022", role: "Taraba State chairman of the PDP (party office)" },
+        ],
+        pastRuns: ["2023: won on the PDP, beating Bwacha.", "2026: won the APC primary after defecting."],
+        record: [
+          { kind: "note", text: "Younger brother of the late Air Commodore Ibrahim Kefas, a former military governor of Cross River.", source: s("Col Kefas: a rising star (Leadership)", "https://leadership.ng/?p=112255") },
+        ],
+        sources: [s("Agbu Kefas (Wikipedia)", "https://en.wikipedia.org/wiki/Agbu_Kefas")],
+      },
+      {
+        name: "Emmanuel Bwacha", party: "PDP",
+        who: "Lawyer and former senator for Taraba South (2011–2023); the APC's 2023 candidate. A rematch with Kefas.",
+        education: "LLB.",
+        offices: [{ years: "2011–2023", role: "Senator for Taraba South (Deputy Majority Leader in the 9th Senate)" }],
+        pastRuns: ["2023: APC candidate; lost to Kefas.", "2026: returned to the PDP as its candidate."],
+        sources: [s("Emmanuel Bwacha (Wikipedia)", "https://en.wikipedia.org/wiki/Emmanuel_Bwacha")],
+      },
       { name: "Abubakar Umar Tutare", party: "ADC", runningMate: "Kwetishe Haruna Kwenyan", who: "Former senator." },
     ],
-    sources: [
-      s("INEC lists 19 for Taraba governorship (Premium Times)", "https://www.premiumtimesng.com/news/top-news/916293-2027-inec-lists-19-candidates-for-taraba-governorship-election.html"),
-      s("Can Bwacha, Tutare dislodge Kefas? (ThisDay)", "https://www.thisdaylive.com/2026/11/07/taraba-2027-can-bwacha-tutare-others-dislodge-kefas/"),
-    ],
+    sources: [s("Can Bwacha, Tutare dislodge Kefas? (ThisDay)", "https://www.thisdaylive.com/2026/11/07/taraba-2027-can-bwacha-tutare-others-dislodge-kefas/")],
   },
   {
     slug: "yobe", state: "Yobe", zone: "North East",
     seat: "Governor Mai Mala Buni (APC) is term-limited and backs Baba Mallam Wali.",
     candidates: [
-      { name: "Baba Mallam Wali", party: "APC", who: "Former Secretary to the State Government; won the APC primary with 236,711 votes." },
-      { name: "Kassim Gana Geidam", party: "ADC", who: "Former INEC official; the ADC's consensus pick." },
+      {
+        name: "Baba Mallam Wali", party: "APC", runningMate: "Saleh Samanja",
+        who: "Career civil servant; Secretary to the Yobe State Government for 13 years under Governors Geidam and Buni.",
+        from: "Nguru LGA, Yobe North",
+        offices: [
+          { years: "c. 2013–2026", role: "Secretary to the Yobe State Government" },
+          { years: "Earlier", role: "Permanent Secretary, Governor's Office" },
+        ],
+        pastRuns: ["2026: won the APC primary with 236,711 votes; next best had 9,748."],
+        record: [
+          { kind: "note", text: "Yobe South senator Ibrahim Bomai rejected his adoption as the decision of one man, not party stakeholders.", source: s("Yobe senator rejects candidate adopted by Buni, Gaidam (Premium Times)", "https://www.premiumtimesng.com/news/top-news/876140-yobe-senator-rejects-governorship-candidate-adopted-by-governor-buni-gaidam.html") },
+          { kind: "note", text: "Has pledged not to \"betray\" Governor Buni and Minister Ibrahim Geidam if elected.", source: s("I won't betray Buni, Geidam (Daily Trust)", "https://dailytrust.com/?p=1942441") },
+        ],
+        sources: [s("Wali emerges APC candidate (Daily Trust)", "https://dailytrust.com/wali-emerges-apc-govship-candidate-in-yobe/")],
+      },
+      { name: "Kassim Gana Geidam", party: "ADC", runningMate: "Kori Lawan Mohammed", who: "Former INEC official; the ADC's consensus pick." },
     ],
-    sources: [
-      s("Wali wins Yobe APC primary (BusinessDay)", "https://businessday.ng/politics/article/wali-emerges-winner-of-yobe-apc-governorship-primary-with-236711-votes/"),
-      s("Yobe ADC picks former INEC commissioner (Leadership)", "https://leadership.ng/yobe-2027-adc-picks-former-inec-commissioner-as-govship-candidate/"),
-    ],
+    sources: [s("Yobe ADC picks former INEC commissioner (Leadership)", "https://leadership.ng/yobe-2027-adc-picks-former-inec-commissioner-as-govship-candidate/")],
   },
 
   /* ---------------- North West ---------------- */
