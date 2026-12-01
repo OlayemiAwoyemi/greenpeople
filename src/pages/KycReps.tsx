@@ -8,7 +8,7 @@ import { Reveal } from "@/components/sky/Reveal";
 import { GOV_DATE, ZONES } from "@/data/kycGovernor";
 import { ASM_SOURCES, ASM_STATES, type AsmConstituency } from "@/data/kycAssembly";
 import { SEN_DATE } from "@/data/kycSenate";
-import { REP_SOURCES, REP_STATES } from "@/data/kycReps";
+import { REP_SOURCES, REP_STATES, type RepConstituency } from "@/data/kycReps";
 import { Method, ProfileBox, Sources, useBase, usePageMeta } from "./KnowYourCandidates";
 import { profileFor } from "@/data/kycProfiles";
 
@@ -20,13 +20,37 @@ const Facts = ({ x }: { x: Basic }) => (
   </>
 );
 
+const q = (...parts: string[]) => encodeURIComponent(parts.filter(Boolean).join(" "));
+/** Search links, not identity claims: many candidates share names, so readers confirm the match themselves. */
+const Lookup = ({ name, place, party }: { name: string; place: string; party: string }) => (
+  <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
+    <a className="text-olive hover:underline" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/search?q=${q(`"${name}"`, party, place)}`}>Search the web</a>
+    <a className="text-olive hover:underline" target="_blank" rel="noopener noreferrer" href={`https://www.linkedin.com/search/results/people/?keywords=${q(name)}`}>LinkedIn</a>
+    <a className="text-olive hover:underline" target="_blank" rel="noopener noreferrer" href={`https://www.facebook.com/search/top?q=${q(name, place)}`}>Facebook</a>
+    <a className="text-olive hover:underline" target="_blank" rel="noopener noreferrer" href={`https://x.com/search?q=${q(`"${name}"`)}`}>X</a>
+  </p>
+);
+
+/** Fetches one state's candidates on demand (keeps the main bundle small). */
+const useStateList = (dir: string, slug?: string) => {
+  const [list, setList] = useState<RepConstituency[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!slug) return;
+    setList(null);
+    setFailed(false);
+    fetch(`/kyc/${dir}/${slug}.json`).then((r) => (r.ok ? r.json() : Promise.reject())).then(setList).catch(() => setFailed(true));
+  }, [dir, slug]);
+  return { list, failed };
+};
+
 export const KycRepHub = () => {
   const base = useBase();
   const [q, setQ] = useState("");
-  usePageMeta("House of Representatives 2027: know your candidates | Green People", `The APC, ADC, NDC and PDP candidates in all 360 federal constituencies, voting on ${SEN_DATE}, from INEC's final list.`);
+  usePageMeta("House of Representatives 2027: know your candidates | Green People", `All 3,560 candidates in the 360 federal constituencies, voting on ${SEN_DATE}, from INEC's final list.`);
   const term = q.trim().toLowerCase();
   const hits = term.length > 1
-    ? REP_STATES.flatMap((s) => s.constituencies.filter((c) => c.name.toLowerCase().includes(term)).map((c) => ({ s, c })))
+    ? REP_STATES.flatMap((s) => s.constituencies.filter((c) => c.toLowerCase().includes(term)).map((c) => ({ s, c })))
     : [];
   return (
     <div className="min-h-screen">
@@ -43,9 +67,9 @@ export const KycRepHub = () => {
         {term.length > 1 && (
           <ul className="mt-3 grid gap-2 max-w-2xl">
             {hits.length ? hits.slice(0, 20).map(({ s, c }) => (
-              <li key={s.slug + c.name}>
-                <Link to={`${base}/reps/${s.slug}#${encodeURIComponent(c.name)}`} className="glass block p-3 hover:bg-white/70">
-                  <span className="font-semibold text-foreground">{c.name}</span> <span className="text-sm text-foreground/60">· {s.state}</span>
+              <li key={s.slug + c}>
+                <Link to={`${base}/reps/${s.slug}?c=${encodeURIComponent(c)}`} className="glass block p-3 hover:bg-white/70">
+                  <span className="font-semibold text-foreground">{c}</span> <span className="text-sm text-foreground/60">· {s.state}</span>
                 </Link>
               </li>
             )) : <li className="text-sm text-foreground/70">No constituency matches that. Try your state below.</li>}
@@ -58,7 +82,7 @@ export const KycRepHub = () => {
               {REP_STATES.filter((s) => s.zone === z).map((s) => (
                 <Link key={s.slug} to={`${base}/reps/${s.slug}`} className="glass block p-4 hover:bg-white/70 transition-colors">
                   <p className="text-lg font-bold text-foreground">{s.state}</p>
-                  <p className="mt-1 text-sm text-foreground/70">{s.constituencies.length} {s.constituencies.length === 1 ? "seat" : "seats"} · {s.constituencies.reduce((n, c) => n + c.total, 0)} candidates</p>
+                  <p className="mt-1 text-sm text-foreground/70">{s.constituencies.length} {s.constituencies.length === 1 ? "seat" : "seats"} · {s.candidates} candidates</p>
                 </Link>
               ))}
             </div>
@@ -76,8 +100,12 @@ export const KycRepState = () => {
   const base = useBase();
   const { slug } = useParams();
   const s = REP_STATES.find((x) => x.slug === slug);
-  usePageMeta(s ? `${s.state} House of Reps 2027: know your candidates | Green People` : "Know Your Candidates", s ? `House of Representatives candidates in ${s.state}, ${SEN_DATE}.` : "");
+  const { list, failed } = useStateList("reps", s?.slug);
+  const [q2, setQ2] = useState(() => new URLSearchParams(window.location.search).get("c") ?? "");
+  usePageMeta(s ? `${s.state} House of Reps 2027: know your candidates | Green People` : "Know Your Candidates", s ? `Every House of Representatives candidate in ${s.state}, ${SEN_DATE}.` : "");
   if (!s) return <Navigate to={`${base}/reps`} replace />;
+  const term = q2.trim().toLowerCase();
+  const shown = list?.filter((c) => !term || c.name.toLowerCase().includes(term) || c.candidates.some((x) => x.name.toLowerCase().includes(term))) ?? [];
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -86,10 +114,15 @@ export const KycRepState = () => {
         <Reveal>
           <p className="mt-4 eyebrow">House of Representatives · {s.zone} · {SEN_DATE}</p>
           <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{s.state}</h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">The candidates of the four biggest parties in each federal constituency, from INEC's final list. Age, gender and qualifications are as the candidates filed them with INEC.</p>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">Every candidate on INEC's final list, all parties, {s.candidates} in {s.constituencies.length} constituencies. Age, gender and qualifications are as the candidates filed them with INEC.</p>
         </Reveal>
-        {s.constituencies.map((c) => (
-          <section key={c.name} id={encodeURIComponent(c.name)} className="mt-8 glass p-5 sm:p-6 scroll-mt-28">
+        <input value={q2} onChange={(e) => setQ2(e.target.value)} placeholder="Search a constituency or candidate" aria-label="Search"
+          className="mt-6 w-full max-w-md rounded-xl border border-deep/15 bg-white/70 px-4 py-3 text-base outline-none focus:border-olive" />
+        {failed && <p className="mt-6 text-foreground/70">Couldn't load this state's list. Please refresh.</p>}
+        {!list && !failed && <p className="mt-6 text-foreground/60">Loading…</p>}
+        {list && !shown.length && <p className="mt-6 text-foreground/70">Nothing matches that.</p>}
+        {shown.map((c) => (
+          <section key={c.name} className="mt-8 glass p-5 sm:p-6">
             <h2 className="text-xl sm:text-2xl font-bold text-foreground">{c.name}</h2>
             <p className="mt-1 text-sm text-foreground/60">{c.total} candidates on the ballot</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -100,12 +133,14 @@ export const KycRepState = () => {
                   <Facts x={x} />
                   {x.note && <p className="mt-1 text-sm text-foreground/75">{x.note}</p>}
                   <ProfileBox p={profileFor("rep", s.state, c.name, x.party)} />
+                  <Lookup name={x.name} place={`${c.name} ${s.state}`} party={x.party} />
                 </li>
               ))}
             </ul>
           </section>
         ))}
-        <div className="mt-8"><Sources list={REP_SOURCES} /></div>
+        <p className="mt-8 text-sm text-foreground/70">The search links look the name up; many people share names, so check it's the same person before relying on what you find.</p>
+        <div className="mt-6"><Sources list={REP_SOURCES} /></div>
       </main>
       <GreenFooter />
     </div>
@@ -116,7 +151,7 @@ export const KycRepState = () => {
 
 export const KycAsmHub = () => {
   const base = useBase();
-  usePageMeta("State Assembly 2027: know your candidates | Green People", `The APC, ADC, NDC and PDP State House of Assembly candidates in ${ASM_STATES.length} states, voting on ${GOV_DATE}.`);
+  usePageMeta("State Assembly 2027: know your candidates | Green People", `All 9,802 State House of Assembly candidates in ${ASM_STATES.length} states, voting on ${GOV_DATE}.`);
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -165,7 +200,7 @@ export const KycAsmState = () => {
   }, [s]);
   if (!s) return <Navigate to={`${base}/assembly`} replace />;
   const term = q.trim().toLowerCase();
-  const shown = list?.filter((c) => !term || c.name.toLowerCase().includes(term)) ?? [];
+  const shown = list?.filter((c) => !term || c.name.toLowerCase().includes(term) || c.candidates.some((x) => x.name.toLowerCase().includes(term))) ?? [];
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -174,9 +209,9 @@ export const KycAsmState = () => {
         <Reveal>
           <p className="mt-4 eyebrow">State House of Assembly · {s.zone} · {GOV_DATE}</p>
           <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{s.state}</h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">The candidates of the four biggest parties in each of the {s.seats} constituencies, from INEC's final list. Age, gender and qualifications are as the candidates filed them with INEC.</p>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">Every candidate on INEC's final list, all parties, {s.candidates} in {s.seats} constituencies. Age, gender and qualifications are as the candidates filed them with INEC.</p>
         </Reveal>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your constituency" aria-label="Search constituencies"
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a constituency or candidate" aria-label="Search constituencies"
           className="mt-6 w-full max-w-md rounded-xl border border-deep/15 bg-white/70 px-4 py-3 text-base outline-none focus:border-olive" />
         {failed && <p className="mt-6 text-foreground/70">Couldn't load this state's list. Please refresh.</p>}
         {!list && !failed && <p className="mt-6 text-foreground/60">Loading…</p>}
@@ -191,6 +226,7 @@ export const KycAsmState = () => {
                   <p className="eyebrow">{x.party}</p>
                   <p className="mt-1 font-semibold text-foreground">{x.name}</p>
                   <Facts x={x} />
+                  <Lookup name={x.name} place={`${c.name} ${s.state}`} party={x.party} />
                 </li>
               ))}
             </ul>

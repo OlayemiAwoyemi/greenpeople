@@ -102,7 +102,7 @@ export const KycHub = () => {
             <article className="glass h-full p-6 sm:p-8 flex flex-col">
               <p className="eyebrow">{SEN_DATE}</p>
               <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">House of Representatives</h2>
-              <p className="mt-2 text-foreground/75 flex-1">The APC, ADC, NDC and PDP candidates in all 360 federal constituencies. Search by your local government.</p>
+              <p className="mt-2 text-foreground/75 flex-1">All 3,560 candidates in the 360 federal constituencies, every party. Search by your local government or a name.</p>
               <div className="mt-6"><Link to={`${base}/reps`} className="btn-primary !min-h-11">Find your constituency <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" /></Link></div>
             </article>
           </Pop>
@@ -110,7 +110,7 @@ export const KycHub = () => {
             <article className="glass h-full p-6 sm:p-8 flex flex-col">
               <p className="eyebrow">{GOV_DATE}</p>
               <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">State House of Assembly</h2>
-              <p className="mt-2 text-foreground/75 flex-1">The APC, ADC, NDC and PDP candidates in every State Assembly constituency on INEC's list.</p>
+              <p className="mt-2 text-foreground/75 flex-1">All 9,802 candidates in every State Assembly constituency on INEC's list, every party.</p>
               <div className="mt-6"><Link to={`${base}/assembly`} className="btn-primary !min-h-11">Find your constituency <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" /></Link></div>
             </article>
           </Pop>
