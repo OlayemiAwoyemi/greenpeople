@@ -9,6 +9,7 @@ import Momentum from "@/components/Momentum";
 import JoinForm from "@/components/JoinForm";
 import GreenFooter from "@/components/GreenFooter";
 import ElectionMatters from "@/components/ElectionMatters";
+import KnowYourCandidatesHome from "@/components/KnowYourCandidatesHome";
 import GreenGuide from "@/components/GreenGuide";
 
 const Index = () => {
@@ -22,6 +23,7 @@ const Index = () => {
         <HowToRegister />
         <WhatWeStandFor />
         <Momentum />
+        <KnowYourCandidatesHome />
         <ElectionMatters />
         
         <JoinForm />

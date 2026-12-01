@@ -5,6 +5,7 @@ import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import Navbar from "@/components/Navbar";
 import GreenFooter from "@/components/GreenFooter";
 import { Reveal } from "@/components/sky/Reveal";
+import PartyLink from "@/components/PartyLink";
 import { GOV_DATE, ZONES } from "@/data/kycGovernor";
 import { ASM_SOURCES, ASM_STATES, type AsmConstituency } from "@/data/kycAssembly";
 import { SEN_DATE, SEN_SOURCES, SEN_STATES } from "@/data/kycSenate";
@@ -128,7 +129,7 @@ export const KycRepState = () => {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {c.candidates.map((x) => (
                 <li key={x.party + x.name} className="rounded-xl bg-white/50 p-3">
-                  <p className="eyebrow">{x.party}</p>
+                  <p className="eyebrow"><PartyLink code={x.party} /></p>
                   <p className="mt-1 font-semibold text-foreground">{x.name}</p>
                   <Facts x={x} />
                   {x.note && <p className="mt-1 text-sm text-foreground/75">{x.note}</p>}
@@ -223,7 +224,7 @@ export const KycAsmState = () => {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {c.candidates.map((x) => (
                 <li key={x.party + x.name} className="rounded-xl bg-white/50 p-3">
-                  <p className="eyebrow">{x.party}</p>
+                  <p className="eyebrow"><PartyLink code={x.party} /></p>
                   <p className="mt-1 font-semibold text-foreground">{x.name}</p>
                   <Facts x={x} />
                   <Lookup name={x.name} place={`${c.name} ${s.state}`} party={x.party} />
@@ -267,7 +268,7 @@ export const KycSenState = () => {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {d.candidates.map((x) => (
                 <li key={x.party + x.name} className="rounded-xl bg-white/50 p-3">
-                  <p className="eyebrow">{x.party}</p>
+                  <p className="eyebrow"><PartyLink code={x.party} /></p>
                   <p className="mt-1 font-semibold text-foreground">{x.name}</p>
                   <Facts x={x} />
                   {x.note && <p className="mt-1 text-sm text-foreground/75">{x.note}</p>}

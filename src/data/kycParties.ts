@@ -1,0 +1,41 @@
+/**
+ * Know Your Candidates — the political parties on the 2027 ballot.
+ * Stats are counted from INEC's final candidate lists (Senate, House of Reps, State Assembly).
+ * Facts are limited to what the cited sources say.
+ */
+import type { Source } from "@/data/electionMatters";
+
+const s = (label: string, url: string): Source => ({ label, url });
+
+export type PartyStats = { sen: number; rep: number; asm: number; women: number; medianAge: number | null; states: number };
+export type Party = { code: string; slug: string; name: string; facts: string[]; sources: Source[]; stats: PartyStats };
+
+export const PARTIES: Party[] = [
+  { code: "APC", slug: "apc", name: "All Progressives Congress", facts: ["Formed in 2013 from a merger of opposition parties; the governing party at federal level since 2015."], sources: [s("All Progressives Congress (Wikipedia)", "https://en.wikipedia.org/wiki/All_Progressives_Congress")], stats: {"sen": 109, "rep": 360, "asm": 991, "women": 94, "medianAge": 50, "states": 37} },
+  { code: "ADC", slug: "adc", name: "African Democratic Congress", facts: [], sources: [s("African Democratic Congress (Wikipedia)", "https://en.wikipedia.org/wiki/African_Democratic_Congress")], stats: {"sen": 108, "rep": 346, "asm": 991, "women": 78, "medianAge": 44, "states": 37} },
+  { code: "NDC", slug: "ndc", name: "Nigeria Democratic Congress", facts: ["Registered by INEC on 5 February 2026 in compliance with a Federal High Court order.", "A Federal High Court in Lokoja set that order aside in June 2026; the Court of Appeal restored the party's registration in a 2–1 decision.", "National Chairman: Sen. Moses Cleopas Zuwoghe (June 2026)."], sources: [s("INEC registers two new political parties, 5 Feb 2026 (INEC)", "https://inecnigeria.org/?p=24847"), s("Court of Appeal restores NDC registration (The Nigeria Lawyer)", "https://thenigerialawyer.com/federal-high-court-could-not-sit-on-appeal-over-its-own-judgment-court-of-appeal-restores-ndc-registration-in-2-1-decision/"), s("Setback for NDC as court reverses registration order (Guardian)", "https://guardian.ng/?p=2867610")], stats: {"sen": 99, "rep": 330, "asm": 964, "women": 86, "medianAge": 43, "states": 37} },
+  { code: "PDP", slug: "pdp", name: "Peoples Democratic Party", facts: ["Founded in 1998; governed at federal level from 1999 to 2015."], sources: [s("Peoples Democratic Party (Wikipedia)", "https://en.wikipedia.org/wiki/Peoples_Democratic_Party_(Nigeria)")], stats: {"sen": 101, "rep": 316, "asm": 870, "women": 88, "medianAge": 46, "states": 37} },
+  { code: "SDP", slug: "sdp", name: "Social Democratic Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 95, "rep": 257, "asm": 893, "women": 133, "medianAge": 41, "states": 37} },
+  { code: "APM", slug: "apm", name: "Allied Peoples Movement", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 104, "rep": 312, "asm": 754, "women": 153, "medianAge": 41, "states": 37} },
+  { code: "ADP", slug: "adp", name: "Action Democratic Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 92, "rep": 256, "asm": 644, "women": 136, "medianAge": 39, "states": 37} },
+  { code: "Accord", slug: "accord", name: "Accord", facts: ["Party of Osun Governor Ademola Adeleke, who won re-election on its platform in 2026."], sources: [s("Osun election 2026: Accord winner at Oyewumi's unit (Legit)", "https://www.legit.ng/education/1725355-osun-election-2026-senator-oyewumi-wins-polling-unit-adeleke-apc-candidates-hometown/")], stats: {"sen": 67, "rep": 159, "asm": 432, "women": 66, "medianAge": 41, "states": 34} },
+  { code: "LP", slug: "lp", name: "Labour Party", facts: [], sources: [s("Labour Party (Wikipedia)", "https://en.wikipedia.org/wiki/Labour_Party_(Nigeria)")], stats: {"sen": 68, "rep": 170, "asm": 382, "women": 64, "medianAge": 44, "states": 36} },
+  { code: "NNPP", slug: "nnpp", name: "New Nigeria Peoples Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 21, "rep": 52, "asm": 530, "women": 104, "medianAge": 41, "states": 32} },
+  { code: "NRM", slug: "nrm", name: "National Rescue Movement", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 65, "rep": 172, "asm": 328, "women": 107, "medianAge": 40, "states": 36} },
+  { code: "APP", slug: "app", name: "Action Peoples Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 69, "rep": 156, "asm": 319, "women": 72, "medianAge": 39, "states": 34} },
+  { code: "YPP", slug: "ypp", name: "Young Progressives Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 60, "rep": 143, "asm": 299, "women": 40, "medianAge": 40, "states": 33} },
+  { code: "NDP", slug: "ndp", name: "National Democratic Party", facts: ["A Federal High Court in Abuja ordered INEC on 16 February 2026 to register the party."], sources: [s("Court orders INEC to register NDP (Lawyard)", "https://www.lawyard.org/?p=30898"), s("Court orders immediate registration of NDP (Guardian)", "https://guardian.ng/?p=2787681")], stats: {"sen": 32, "rep": 60, "asm": 333, "women": 60, "medianAge": 44, "states": 29} },
+  { code: "PRP", slug: "prp", name: "Peoples Redemption Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 27, "rep": 100, "asm": 271, "women": 19, "medianAge": 42, "states": 29} },
+  { code: "ZLP", slug: "zlp", name: "Zenith Labour Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 51, "rep": 105, "asm": 156, "women": 50, "medianAge": 41, "states": 32} },
+  { code: "APGA", slug: "apga", name: "All Progressives Grand Alliance", facts: [], sources: [s("All Progressives Grand Alliance (Wikipedia)", "https://en.wikipedia.org/wiki/All_Progressives_Grand_Alliance")], stats: {"sen": 33, "rep": 70, "asm": 199, "women": 29, "medianAge": 44, "states": 25} },
+  { code: "AA", slug: "aa", name: "Action Alliance", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 39, "rep": 64, "asm": 150, "women": 40, "medianAge": 42, "states": 29} },
+  { code: "DLA", slug: "dla", name: "Democratic Leadership Alliance", facts: ["Registered by INEC on 5 February 2026, the only one of 171 applicant associations to meet every requirement."], sources: [s("INEC registers two new political parties, 5 Feb 2026 (INEC)", "https://inecnigeria.org/?p=24847"), s("INEC registers two new parties (Channels)", "https://www.channelstv.com/2026/02/05/inec-registers-two-new-political-parties/amp/")], stats: {"sen": 27, "rep": 68, "asm": 140, "women": 32, "medianAge": 41, "states": 25} },
+  { code: "AAC", slug: "aac", name: "African Action Congress", facts: [], sources: [s("African Action Congress (Wikipedia)", "https://en.wikipedia.org/wiki/African_Action_Congress")], stats: {"sen": 25, "rep": 50, "asm": 102, "women": 21, "medianAge": 39, "states": 29} },
+  { code: "BP", slug: "bp", name: "Boot Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 7, "rep": 10, "asm": 35, "women": 6, "medianAge": 41, "states": 13} },
+  { code: "YP", slug: "yp", name: "Youth Party", facts: [], sources: [s("INEC: registered political parties", "https://www.inecnigeria.org/political-parties/")], stats: {"sen": 4, "rep": 4, "asm": 19, "women": 1, "medianAge": 38, "states": 15} },
+];
+
+const BY_CODE = new Map(PARTIES.map((p) => [p.code.toUpperCase(), p]));
+BY_CODE.set("A", BY_CODE.get("ACCORD")!);
+export const partyByCode = (code: string) => BY_CODE.get(code.trim().toUpperCase());
+export const partyBySlug = (slug: string) => PARTIES.find((p) => p.slug === slug);
