@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import PartyLink from "@/components/PartyLink";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowRight, faArrowUpRightFromSquare, faCircleInfo, faScaleBalanced } from "@fortawesome/free-solid-svg-icons";
@@ -181,7 +182,7 @@ export const KycRace = () => {
                 {race.candidates.map((c) => (
                   <th key={c.slug} scope="col" className="py-3 px-3 text-left">
                     <Link to={`${base}/${race.slug}/${c.slug}`} className="font-bold text-foreground hover:text-olive">{c.name}</Link>
-                    <span className="block text-[12px] font-medium text-muted-foreground">{c.party}</span>
+                    <PartyLink code={c.party} className="block text-[12px] font-medium text-muted-foreground" />
                   </th>
                 ))}
               </tr>
@@ -222,7 +223,7 @@ export const KycCandidate = () => {
       <main className="pt-28 pb-20 max-w-3xl mx-auto px-5">
         <Link to={`${base}/${race.slug}`} className="inline-flex items-center gap-2 text-sm text-olive hover:underline"><FontAwesomeIcon icon={faArrowLeft} className="w-3 h-3" /> {race.short}</Link>
         <Reveal>
-          <p className="mt-4 eyebrow">{c.party} · {c.partyFull}</p>
+          <p className="mt-4 eyebrow"><PartyLink code={c.party} full /></p>
           <h1 className="mt-2 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{c.name}</h1>
           <p className="mt-2 text-lg text-foreground/75">{c.age} · from {c.from} · candidate for {race.title.toLowerCase()}</p>
         </Reveal>
@@ -369,7 +370,7 @@ export const KycGovState = () => {
           {g.candidates.map((c, i) => (
             <Pop key={c.name} delay={0.05 * i}>
               <article className="glass h-full p-5">
-                <p className="eyebrow">{c.party}{c.incumbent ? " · Incumbent" : ""}</p>
+                <p className="eyebrow"><PartyLink code={c.party} />{c.incumbent ? " · Incumbent" : ""}</p>
                 <h2 className="mt-1 text-xl font-bold text-foreground">{c.name}</h2>
                 <p className="mt-3 text-sm text-foreground/80">{c.who}</p>
                 {c.runningMate && <p className="mt-3 text-sm text-foreground/70">Running mate: {c.runningMate}</p>}
@@ -389,7 +390,7 @@ export const KycGovState = () => {
                     {g.candidates.map((c) => (
                       <th key={c.name} scope="col" className="py-3 px-3 text-left">
                         <a href={`#${anchor(c)}`} className="font-bold text-foreground hover:text-olive">{c.name}</a>
-                        <span className="block text-[12px] font-medium text-muted-foreground">{c.party}</span>
+                        <PartyLink code={c.party} className="block text-[12px] font-medium text-muted-foreground" />
                       </th>
                     ))}
                   </tr>
@@ -409,7 +410,7 @@ export const KycGovState = () => {
             </div>
             {deep.map((c) => (
               <section key={c.name} id={anchor(c)} className="mt-10 glass p-6 sm:p-8 scroll-mt-28">
-                <p className="eyebrow">{c.party}{c.incumbent ? " · Incumbent" : ""}</p>
+                <p className="eyebrow"><PartyLink code={c.party} />{c.incumbent ? " · Incumbent" : ""}</p>
                 <h2 className="mt-1 text-2xl font-bold text-foreground">{c.name}</h2>
                 <p className="mt-2 text-foreground/80">{c.who}</p>
                 <dl className="mt-5 grid gap-4 sm:grid-cols-2 text-sm">

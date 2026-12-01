@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import PartyLink from "@/components/PartyLink";
+import { partyByCode } from "@/data/kycParties";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { motion, useInView, animate, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -177,7 +179,10 @@ const PersonCard = ({ ep, person, index }: { ep: Episode; person: Person; index:
               <span>{ep.id === "1960" ? `Ranked #${rank} of ${ep.people.length}` : `Ranked #${rank} of ${ep.people.length}`}</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">{person.name}</h3>
-            <p className="text-muted-foreground text-sm mt-1">{person.meta}</p>
+            <p className="text-muted-foreground text-sm mt-1">{(() => {
+              const code = person.meta.split(" · ")[0];
+              return partyByCode(code) ? <PartyLink code={code} full className="text-muted-foreground" /> : person.meta;
+            })()}</p>
             <p className="mt-2 inline-flex rounded-full bg-pale/70 px-3 py-1 text-[12px] font-semibold text-foreground">{person.verdict}</p>
           </div>
           <div className="flex items-center gap-4">

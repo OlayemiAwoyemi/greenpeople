@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp, faXTwitter, faInstagram, faFacebook, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { faShieldHalved, faEnvelope, faArrowRight } from "@fortawesome/free-solid-svg-icons";
@@ -52,6 +53,11 @@ const GreenFooter = () => (
             </a>
           </div>
         </div>
+        <nav aria-label="Footer" className="mt-8 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm font-semibold text-muted-foreground">
+          {[["Know Your Candidates", "/kyc"], ["Senate", "/kyc/senate"], ["House of Reps", "/kyc/reps"], ["State Assembly", "/kyc/assembly"], ["Governor", "/kyc/governor"], ["Parties", "/parties"], ["Election Matters", "/election-matters"], ["Updates", "/updates"]].map(([l, h]) => (
+            <Link key={h} to={h} className="hover:text-foreground min-h-11 inline-flex items-center">{l}</Link>
+          ))}
+        </nav>
         <div className="mt-8 text-center text-muted-foreground">
           <p className="text-sm">© {new Date().getFullYear()} Green People Movement — greenpeople.ng</p>
           <p className="text-xs mt-1">A people movement for Nigeria's future. Not affiliated with any political party.</p>
