@@ -61,76 +61,187 @@ export const GOV_STATES: GovState[] = [
     slug: "benue", state: "Benue", zone: "North Central", onList: 12,
     seat: "Governor Hyacinth Alia (APC) is seeking a second term.",
     candidates: [
-      { name: "Hyacinth Alia", party: "APC", incumbent: true, who: "Governor since 2023, a Catholic priest; won the APC's direct primary in May 2026." },
-      { name: "Michael Aondoakaa", party: "PDP", who: "Former Attorney-General of the Federation; the PDP's consensus pick." },
+      {
+        name: "Hyacinth Alia", party: "APC", incumbent: true,
+        who: "Governor since 2023; a Catholic priest known for his healing ministry, suspended by his bishop for entering politics.",
+        age: 60, from: "Mbangur, Vandeikya LGA (born 15 May 1966)",
+        education: "Master's and doctorate in biomedical ethics, Duquesne University (USA), per published biographies.",
+        offices: [{ years: "2023–now", role: "Governor of Benue State" }],
+        pastRuns: ["2023: won on the APC.", "2026: won the APC's direct primary."],
+        plan: "Security, including state police and new police divisions in flashpoints such as Yelwata.",
+        record: [
+          { kind: "note", text: "The Bishop of Gboko suspended him from the priesthood in 2022 for running; he kept wearing his clerical collar on the campaign trail.", source: s("Suspended priest takes charge of Benue (EWTN)", "https://www.ewtnnews.com/world/africa/suspended-priest-takes-charge-of-nigeria-s-strife-torn-benue-state") },
+          { kind: "note", text: "Has called for state police to respond to farmer-herder violence and worked with the federal government to upgrade five police posts in flashpoint areas.", source: s("Hyacinth Alia (Wikipedia)", "https://en.wikipedia.org/wiki/Hyacinth_Alia") },
+          { kind: "note", text: "A PDP suit seeking his disqualification was dismissed by the Federal High Court.", source: s("Court dismisses PDP suit against Alia (Gazette)", "https://gazettengr.com/?p=160824") },
+        ],
+      },
+      {
+        name: "Michael Aondoakaa", party: "PDP",
+        who: "Senior Advocate; Attorney-General of the Federation under President Yar'Adua (2007–2010).",
+        age: 64, from: "Ushongo LGA (born 12 June 1962)",
+        offices: [{ years: "2007–2010", role: "Attorney-General of the Federation and Minister of Justice" }],
+        pastRuns: [
+          "2015: sought the PDP governorship ticket.",
+          "2022: lost the APC primary to Alia; his court challenge was struck out as filed out of time.",
+          "2026: rejoined the PDP and became its consensus candidate.",
+        ],
+        plan: "A Benue Security Network with a rapid-response mechanism; rebuild the economy.",
+        record: [
+          { kind: "note", text: "Removed as Attorney-General in 2010 by Acting President Goodluck Jonathan, in controversial circumstances.", source: s("Michael Aondoakaa (Wikipedia)", "https://en.wikipedia.org/wiki/Michael_Aondoakaa") },
+          { kind: "note", text: "Opponents argued a 2022 Supreme Court judgment barred him from office. On 16 November 2026 the Federal High Court dismissed that suit, ruling the plaintiffs had no standing.", source: s("Court dismisses suit to disqualify Aondoakaa (The Nigeria Lawyer)", "https://thenigerialawyer.com/?p=478702") },
+        ],
+        sources: [s("Ex-AGF Aondoakaa emerges PDP consensus candidate (Vanguard)", "https://www.vanguardngr.com/2026/05/benue-2027-pdp-unveils-ex-agf-aondoakaa-as-consensus-govship-candidate/")],
+      },
       { name: "Herman Hembe", party: "ADC", runningMate: "Abba John Abba", who: "Former member of the House of Representatives." },
       { name: "Terhemba Shija", party: "NDC", who: "Professor; draws younger and Obidient voters, per reporting." },
     ],
-    sources: [
-      s("Alia wins Benue APC governorship primary (Premium Times)", "https://www.premiumtimesng.com/news/top-news/881858-alia-defeats-challengers-orbunde-and-kuraun-in-benue-apc-governorship-primary.html"),
-      s("PDP picks Aondoakaa for Benue guber poll (Guardian)", "https://guardian.ng/news/akume-brokers-truce-in-benue-apc-as-pdp-picks-aondoakaa-for-guber-poll/"),
-      s("12 parties in Benue governorship race (Leadership)", "https://leadership.ng/?p=744679"),
-      ADC_DT,
-    ],
+    sources: [s("12 parties in Benue governorship race (Leadership)", "https://leadership.ng/?p=744679"), ADC_DT],
   },
   {
     slug: "kwara", state: "Kwara", zone: "North Central",
     seat: "Governor AbdulRahman AbdulRazaq (APC) is term-limited and is running for the Senate.",
     candidates: [
-      { name: "Yakubu Danladi-Salihu", party: "APC", who: "Speaker of the Kwara House of Assembly, 41, from Baruten in Kwara North." },
-      { name: "Sulaiman Bolakale Kawu", party: "PDP", who: "Engineer and former executive director at the Rural Electrification Agency; the PDP's consensus pick." },
+      {
+        name: "Yakubu Danladi-Salihu", party: "APC",
+        who: "Engineer; Speaker of the Kwara House of Assembly since 2019, elected Speaker at 34.",
+        age: 41, from: "Gwanara, Baruten LGA, Kwara North (born 31 May 1985)",
+        education: "ND and HND in Electrical Engineering (Kaduna Polytechnic); B.Eng. Electrical/Electronics (FUT Minna, 2016).",
+        offices: [
+          { years: "2019–now", role: "Speaker, Kwara State House of Assembly (two terms)" },
+          { years: "2019–now", role: "Member, Kwara Assembly (Ilesha/Gwanara)" },
+        ],
+        pastRuns: ["Won his Assembly seat in 2019 and 2023 (14,949 votes to 2,072 in 2023).", "2026: won a contested APC primary."],
+        record: [
+          { kind: "note", text: "Would be the first governor from Kwara North in decades; supporters cast him as a generational change.", source: s("Kwara's generational turn (Daily Trust)", "https://dailytrust.com/salihu-yakubu-danladi-kwaras-generational-turn/") },
+        ],
+        sources: [s("34-year-old Danladi emerges Speaker (Daily Trust)", "https://dailytrust.com/?p=686922")],
+      },
+      {
+        name: "Sulaiman Bolakale Kawu", party: "PDP",
+        who: "Engineer; retired executive director of the Rural Electrification Agency and Daniyan of Ilorin.",
+        offices: [{ years: "—", role: "Former Executive Director, Rural Electrification Agency" }],
+        pastRuns: ["2026: named consensus candidate by PDP leader Bukola Saraki."],
+        record: [
+          { kind: "note", text: "Picked through a consensus announced by former Senate President Bukola Saraki, not a contested primary.", source: s("PDP announces Kawu as consensus candidate (Arise)", "https://www.arise.tv/2027-pdp-announces-kawu-as-consensus-governorship-candidate-in-kwara/") },
+        ],
+      },
       { name: "Zakari Mohammed", party: "ADC", who: "Former member of the House of Representatives for Baruten/Kaiama." },
       { name: "Abdulmumin Ajia", party: "NDC", who: "Professor, from Ilorin in Kwara Central." },
     ],
-    sources: [
-      s("As Saraki, AbdulRazaq renew battle for Kwara (ThisDay)", "https://www.thisdaylive.com/2026/10/24/2027-as-saraki-abdulrazaq-renew-battle-for-control-of-kwara/"),
-      s("Kwara PDP fields Kale Kawu (Guardian)", "https://guardian.ng/?p=2846999"),
-      s("APC and ADC pick candidates from the same LGA (Legit)", "https://www.legit.ng/politics/1712039-kwara-2027-don-predicts-what-happen-apc-adc-pick-candidates-lga/"),
-    ],
+    sources: [s("As Saraki, AbdulRazaq renew battle for Kwara (ThisDay)", "https://www.thisdaylive.com/2026/10/24/2027-as-saraki-abdulrazaq-renew-battle-for-control-of-kwara/")],
   },
   {
     slug: "nasarawa", state: "Nasarawa", zone: "North Central", onList: 13,
     seat: "Governor Abdullahi Sule (APC) is term-limited and backs Senator Wadada.",
-    notes: ["Former IGP Mohammed Adamu, runner-up in the APC primary, says he is the SDP's candidate; INEC listed Musa Angbazo for the SDP."],
+    notes: [
+      "On 4 November 2026 a Federal High Court nullified Nuhu Angbazo's nomination as the ADC candidate and ordered a fresh primary in Karu LGA.",
+      "Former IGP Mohammed Adamu says he is the SDP's candidate; INEC listed Musa Angbazo for the SDP.",
+    ],
     candidates: [
-      { name: "Ahmed Aliyu Wadada", party: "APC", who: "Serving senator for Nasarawa West, formerly SDP; Governor Sule's preferred successor." },
-      { name: "Emmanuel David Ombugadu", party: "PDP", who: "Former member of the House of Representatives; the PDP's 2023 runner-up." },
-      { name: "Nuhu Angbazo", party: "ADC", who: "Retired major-general." },
+      {
+        name: "Ahmed Aliyu Wadada", party: "APC",
+        who: "Senator for Nasarawa West since 2023 and chair of the Senate Public Accounts Committee; Governor Sule's choice.",
+        from: "Keffi",
+        offices: [
+          { years: "2023–now", role: "Senator for Nasarawa West; Chairman, Senate Committee on Public Accounts" },
+          { years: "Earlier", role: "Member, House of Representatives (Keffi/Karu/Kokona)" },
+        ],
+        pastRuns: [
+          "2023: won the Senate seat on the SDP, beating APC national chairman Abdullahi Adamu.",
+          "2026: rejoined the APC and won its primary over ex-IGP Mohammed Adamu.",
+        ],
+        record: [
+          { kind: "note", text: "Has moved between the PDP, the APC, the SDP and back to the APC.", source: s("Wadada wins Nasarawa APC primary (Premium Times)", "https://www.premiumtimesng.com/?p=882029") },
+        ],
+        sources: [s("Ahmed Wadada (Wikipedia)", "https://en.wikipedia.org/wiki/Ahmed_Wadada")],
+      },
+      {
+        name: "David Emmanuel Ombugadu", party: "PDP",
+        who: "Former member of the House of Representatives; the PDP's candidate in 2019 and 2023.",
+        age: 48, from: "Akwanga/Wamba/Nasarawa Eggon (born 10 January 1978)",
+        offices: [{ years: "2011–2019", role: "Member, House of Representatives (Akwanga/Wamba/Nasarawa Eggon)" }],
+        pastRuns: [
+          "2019: PDP candidate; lost.",
+          "2023: PDP candidate; the tribunal declared him winner, but the courts restored Governor Sule on appeal.",
+        ],
+        record: [
+          { kind: "note", text: "In 2023 the election tribunal sacked Governor Sule in a split decision and declared Ombugadu the winner.", source: s("Things to know about Ombugadu (Daily Trust)", "https://dailytrust.com/things-to-know-about-pdp-candidate-declared-winner-in-nasarawa/") },
+        ],
+        sources: [s("David Ombugadu (Wikipedia)", "https://en.wikipedia.org/wiki/David_Ombugadu")],
+      },
+      { name: "Nuhu Angbazo", party: "ADC", who: "Retired major-general; his nomination was nullified by a court on 4 November 2026, pending a fresh primary." },
     ],
     sources: [
-      s("Lawmakers, ex-police boss, army general line up for Nasarawa (Premium Times)", "https://www.premiumtimesng.com/news/top-news/916299-2027-lawmakers-former-police-boss-army-general-line-up-for-nasarawa-governorship-race.html"),
-      s("Ex-IGP disagrees as INEC lists Angbazo as SDP candidate (Premium Times)", "https://www.premiumtimesng.com/regional/north-central/906269-ex-igp-disagrees-as-inec-lists-angbazo-as-nasarawa-sdp-governorship-candidate.html"),
-      s("Sule names Wadada as preferred successor (AllAfrica)", "https://allafrica.com/stories/202604160490.html"),
+      s("Lawmakers, ex-police boss, army general line up (Premium Times)", "https://www.premiumtimesng.com/news/top-news/916299-2027-lawmakers-former-police-boss-army-general-line-up-for-nasarawa-governorship-race.html"),
+      s("Court sacks Nasarawa ADC candidate (Legit)", "https://www.legit.ng/politics/1739554-just-court-sacks-adc-governorship-candidate-nasarawa/"),
     ],
   },
   {
     slug: "niger", state: "Niger", zone: "North Central",
     seat: "Governor Umaru Bago (APC) is seeking a second term.",
     candidates: [
-      { name: "Umaru Bago", party: "APC", incumbent: true, who: "Governor since 2023; returned unopposed by the APC." },
-      { name: "Mohammed Mamman Nami", party: "PDP", who: "Former executive chairman of the Federal Inland Revenue Service; replaced the PDP's earlier pick." },
+      {
+        name: "Umaru Bago", party: "APC", incumbent: true, runningMate: "Yakubu Garba",
+        who: "Governor since 2023; former banker and member of the House of Representatives for Chanchaga (2011–2023).",
+        age: 52, from: "Minna (born 22 February 1974)",
+        education: "B.Sc. Political Science (Usmanu Danfodiyo University), plus postgraduate diplomas and master's degrees.",
+        offices: [
+          { years: "2023–now", role: "Governor of Niger State" },
+          { years: "2011–2023", role: "Member, House of Representatives (Chanchaga)" },
+        ],
+        pastRuns: ["2023: won on the APC.", "2026: returned unopposed by the APC."],
+        plan: "His \"New Niger\" agenda, centred on large-scale farming.",
+        record: [
+          { kind: "note", text: "Kept his deputy, Yakubu Garba, a former Niger State NLC chairman, as running mate.", source: s("Yakubu Garba (Wikipedia)", "https://en.wikipedia.org/wiki/Yakubu_Garba") },
+        ],
+        sources: [s("Mohammed Umar Bago (Wikipedia)", "https://en.wikipedia.org/wiki/Mohammed_Umar_Bago")],
+      },
+      {
+        name: "Mohammed Mamman Nami", party: "PDP",
+        who: "Former executive chairman of the Federal Inland Revenue Service (2019–2023).",
+        offices: [{ years: "2019–2023", role: "Executive Chairman, Federal Inland Revenue Service" }],
+        pastRuns: ["2026: substituted in as the PDP's candidate."],
+        sources: [s("INEC lists Nami as Niger PDP candidate (Leadership)", "https://leadership.ng/?p=725889")],
+      },
       { name: "Mohammed Kpautagi", party: "ADC", who: "Won the ADC primary in May 2026." },
     ],
-    sources: [
-      s("Bago secures APC ticket unopposed (Premium Times)", "https://www.premiumtimesng.com/regional/north-central/881787-niger-2027-governor-bago-secures-apc-ticket-unopposed.html"),
-      s("INEC lists Nami as Niger PDP candidate (Leadership)", "https://leadership.ng/?p=725889"),
-      s("Niger ADC announces Kpautagi (Channels)", "https://www.channelstv.com/2026/05/26/2027-niger-adc-announces-kpautagi-as-governorship-candidate/"),
-    ],
+    sources: [s("Bago secures APC ticket unopposed (Premium Times)", "https://www.premiumtimesng.com/regional/north-central/881787-niger-2027-governor-bago-secures-apc-ticket-unopposed.html")],
   },
   {
     slug: "plateau", state: "Plateau", zone: "North Central", onList: 17,
     seat: "Governor Caleb Mutfwang is seeking a second term, now on the APC after leaving the PDP in January 2026.",
     notes: ["The NDC's ticket is in court after a dispute over who the party nominated."],
     candidates: [
-      { name: "Caleb Mutfwang", party: "APC", incumbent: true, who: "Governor since 2023, elected on the PDP; joined the APC in January 2026." },
-      { name: "Kefas Wungak Ropshik", party: "PDP", who: "Businessman; INEC listed him after a fight between PDP factions. Has pledged a single term." },
-      { name: "John Sunday Sura", party: "ADC", who: "Retired general." },
+      {
+        name: "Caleb Mutfwang", party: "APC", incumbent: true, runningMate: "Josephine Piyo",
+        who: "Governor since 2023; lawyer and former chairman of Mangu LGA.",
+        age: 61, from: "Born in Wusasa, Zaria (12 March 1965); from Mangu",
+        education: "Law, University of Jos; Nigerian Law School.",
+        offices: [
+          { years: "2023–now", role: "Governor of Plateau State" },
+          { years: "Earlier", role: "Chairman, Mangu Local Government" },
+        ],
+        pastRuns: ["2011: sought a House of Representatives seat (Mangu/Bokkos).", "2023: won the governorship on the PDP."],
+        record: [
+          { kind: "concern", text: "Repeated mass killings in Bokkos, Mangu and Riyom have continued during his term, including 23 killed in Kawel, Bokkos. He has vowed prosecutions.", source: s("Bokkos killings: perpetrators must face justice (Leadership)", "https://leadership.ng/bokkos-killings-perpetrators-must-face-justice-gov-mutfwang-igp/") },
+          { kind: "note", text: "Sponsored a record number of Muslims to Hajj in 2023 and appointed Muslim aides, in a state with religious tensions.", source: s("Mutfwang trudging on (NAN)", "https://nannews.ng/gov-mutfwang-trudging-on-amidst-recurrent-distractions/") },
+        ],
+        sources: [s("Caleb Mutfwang (Wikipedia)", "https://en.wikipedia.org/wiki/Caleb_Mutfwang")],
+      },
+      {
+        name: "Kefas Wungak Ropshik", party: "PDP",
+        who: "Businessman, CEO of Kefiano Autos; came second to Mutfwang in the 2022 PDP primary.",
+        offices: [{ years: "—", role: "Has not held public office" }],
+        pastRuns: ["2022: second in the PDP governorship primary.", "2026: listed by INEC after a fight between PDP factions."],
+        plan: "Arm and empower local vigilante groups; has pledged a single term.",
+        record: [
+          { kind: "note", text: "Called for organised vigilante groups as a response to rural attacks.", source: s("Kefas condemns Plateau killings (Leadership)", "https://leadership.ng/chief-kefas-condemned-plateau-killings-urges-vigilance-empowerment") },
+        ],
+        sources: [s("INEC lists Ropshik as Plateau PDP candidate (Legit)", "https://www.legit.ng/politics/1728591-breaking-inec-finally-lists-kefiano-plateau-pdp-governorship-candidate-2027-election/")],
+      },
+      { name: "John Sunday Sura", party: "ADC", runningMate: "Pwajok-Kele Chundung Bitrus", who: "Retired brigadier-general." },
     ],
-    sources: [
-      s("17 in Plateau race as NDC ticket faces court challenge (AllAfrica)", "https://allafrica.com/stories/202610120320.html"),
-      s("INEC lists Ropshik as Plateau PDP candidate (Legit)", "https://www.legit.ng/politics/1728591-breaking-inec-finally-lists-kefiano-plateau-pdp-governorship-candidate-2027-election/"),
-      ADC_DT,
-    ],
+    sources: [s("17 in Plateau race (AllAfrica)", "https://allafrica.com/stories/202610120320.html")],
   },
 
   /* ---------------- North East ---------------- */
@@ -725,7 +836,7 @@ export const GOV_STATES: GovState[] = [
   {
     slug: "ogun", state: "Ogun", zone: "South West", onList: 13,
     seat: "Governor Dapo Abiodun (APC) is term-limited.",
-    notes: ["No PDP candidate is on the final list: Ladi Adebutu and his running mate were omitted."],
+    notes: ["INEC left the PDP's Ladi Adebutu off its October final list. On 13 November 2026 the Federal High Court in Abuja ordered INEC to reinstate him within 24 hours, ruling that INEC cannot itself invalidate a party's nomination."],
     candidates: [
       {
         name: "Solomon Adeola", party: "APC", runningMate: "Kudirat Adegunwa-Balogun",
@@ -746,6 +857,15 @@ export const GOV_STATES: GovState[] = [
           { kind: "note", text: "His office reports more than 250 constituency projects in Ogun West since 2023. This is his own count.", source: s("Adeola's midterm scorecard (ThisDay)", "https://www.thisdaylive.com/2025/06/27/adeolas-midterm-scorecard-key-lawmaking-accomplishments-redefined") },
         ],
         sources: [s("Solomon Adeola (Wikipedia)", "https://en.wikipedia.org/wiki/Solomon_Adeola")],
+      },
+      {
+        name: "Ladi Adebutu", party: "PDP",
+        who: "Businessman and former member of the House of Representatives; the PDP's 2023 candidate. Reinstated to the ballot by court order.",
+        offices: [{ years: "2015–2019", role: "Member, House of Representatives (Remo)" }],
+        pastRuns: ["2023: PDP candidate; second to Dapo Abiodun.", "2026: PDP candidate; omitted by INEC, then ordered back by the court."],
+        record: [
+          { kind: "note", text: "The court held that only a Federal or State High Court, not INEC, can declare a nomination invalid.", source: s("Court orders INEC to reinstate Adebutu (Sahara Reporters)", "https://saharareporters.com/2026/11/13/court-orders-inec-reinstate-adebutu-ogun-pdp-governorship-candidate-gives-commission-24") },
+        ],
       },
       {
         name: "Jimi Adebisi Lawal", party: "ADC", runningMate: "Olutayo Florence Folake",
