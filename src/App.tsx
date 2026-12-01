@@ -27,6 +27,8 @@ const KycHub = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => (
 const KycRace = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycRace })));
 const KycGovHub = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycGovHub })));
 const KycGovState = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycGovState })));
+const KycSenHub = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycSenHub })));
+const KycSenState = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycSenState })));
 const KycCandidate = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycCandidate })));
 const EpisodePage = lazy(() => import("./pages/ElectionMatters.tsx").then((m) => ({ default: m.EpisodePage })));
 
@@ -60,11 +62,15 @@ const App = () => (
             <Route path="/kyc" element={<KycHub />} />
             <Route path="/kyc/governor" element={<KycGovHub />} />
             <Route path="/kyc/governor/:slug" element={<KycGovState />} />
+            <Route path="/kyc/senate" element={<KycSenHub />} />
+            <Route path="/kyc/senate/:slug" element={<KycSenState />} />
             <Route path="/kyc/:race" element={<KycRace />} />
             <Route path="/kyc/:race/:slug" element={<KycCandidate />} />
             <Route path="/knowyourcandidates" element={<KycHub />} />
             <Route path="/knowyourcandidates/governor" element={<KycGovHub />} />
             <Route path="/knowyourcandidates/governor/:slug" element={<KycGovState />} />
+            <Route path="/knowyourcandidates/senate" element={<KycSenHub />} />
+            <Route path="/knowyourcandidates/senate/:slug" element={<KycSenState />} />
             <Route path="/knowyourcandidates/:race" element={<KycRace />} />
             <Route path="/knowyourcandidates/:race/:slug" element={<KycCandidate />} />
             <Route path="/:phone" element={<MemberPage />} />
