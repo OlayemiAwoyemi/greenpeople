@@ -11,9 +11,9 @@ import { GOV_DATE, GOV_STATES, OFF_CYCLE, ZONES, type GovCandidate } from "@/dat
 import { SEN_DATE, SEN_SOURCES, SEN_STATES, type SenDistrict } from "@/data/kycSenate";
 
 /** Both /kyc and /knowyourcandidates work; links keep whichever the reader came in on. */
-const useBase = () => (useLocation().pathname.startsWith("/knowyourcandidates") ? "/knowyourcandidates" : "/kyc");
+export const useBase = () => (useLocation().pathname.startsWith("/knowyourcandidates") ? "/knowyourcandidates" : "/kyc");
 
-const usePageMeta = (title: string, description: string) => {
+export const usePageMeta = (title: string, description: string) => {
   useEffect(() => {
     const prev = document.title;
     document.title = title;
@@ -27,7 +27,7 @@ const usePageMeta = (title: string, description: string) => {
   }, [title, description]);
 };
 
-const Sources = ({ list }: { list: Source[] }) =>
+export const Sources = ({ list }: { list: Source[] }) =>
   list.length ? (
     <ul className="mt-2 space-y-1">
       {list.map((s) => (
@@ -45,7 +45,7 @@ const kind = (b: Beat) =>
   : b.points < 0 ? { label: "Concern", cls: "bg-destructive/10 text-destructive" }
   : { label: "Note", cls: "bg-deep/10 text-foreground/70" };
 
-const Method = () => (
+export const Method = () => (
   <div className="glass p-5 sm:p-6 flex gap-3">
     <FontAwesomeIcon icon={faScaleBalanced} className="mt-1 w-4 h-4 text-olive shrink-0" />
     <p className="text-sm text-foreground/80">
@@ -95,6 +95,14 @@ export const KycHub = () => {
               <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">Senate</h2>
               <p className="mt-2 text-foreground/75 flex-1">The APC, ADC, NDC and PDP candidates in all 109 districts, state by state.</p>
               <div className="mt-6"><Link to={`${base}/senate`} className="btn-primary !min-h-11">Find your district <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" /></Link></div>
+            </article>
+          </Pop>
+          <Pop delay={0.08 * RACES.length}>
+            <article className="glass h-full p-6 sm:p-8 flex flex-col">
+              <p className="eyebrow">{SEN_DATE}</p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">House of Representatives</h2>
+              <p className="mt-2 text-foreground/75 flex-1">The APC, ADC, NDC and PDP candidates in all 360 federal constituencies. Search by your local government.</p>
+              <div className="mt-6"><Link to={`${base}/reps`} className="btn-primary !min-h-11">Find your constituency <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" /></Link></div>
             </article>
           </Pop>
           {COMING.map((c, i) => (

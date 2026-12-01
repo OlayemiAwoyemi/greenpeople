@@ -28,6 +28,8 @@ const KycRace = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => 
 const KycGovHub = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycGovHub })));
 const KycGovState = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycGovState })));
 const KycSenHub = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycSenHub })));
+const KycRepHub = lazy(() => import("./pages/KycReps.tsx").then((m) => ({ default: m.KycRepHub })));
+const KycRepState = lazy(() => import("./pages/KycReps.tsx").then((m) => ({ default: m.KycRepState })));
 const KycSenState = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycSenState })));
 const KycCandidate = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycCandidate })));
 const EpisodePage = lazy(() => import("./pages/ElectionMatters.tsx").then((m) => ({ default: m.EpisodePage })));
@@ -64,6 +66,8 @@ const App = () => (
             <Route path="/kyc/governor/:slug" element={<KycGovState />} />
             <Route path="/kyc/senate" element={<KycSenHub />} />
             <Route path="/kyc/senate/:slug" element={<KycSenState />} />
+            <Route path="/kyc/reps" element={<KycRepHub />} />
+            <Route path="/kyc/reps/:slug" element={<KycRepState />} />
             <Route path="/kyc/:race" element={<KycRace />} />
             <Route path="/kyc/:race/:slug" element={<KycCandidate />} />
             <Route path="/knowyourcandidates" element={<KycHub />} />
@@ -71,6 +75,8 @@ const App = () => (
             <Route path="/knowyourcandidates/governor/:slug" element={<KycGovState />} />
             <Route path="/knowyourcandidates/senate" element={<KycSenHub />} />
             <Route path="/knowyourcandidates/senate/:slug" element={<KycSenState />} />
+            <Route path="/knowyourcandidates/reps" element={<KycRepHub />} />
+            <Route path="/knowyourcandidates/reps/:slug" element={<KycRepState />} />
             <Route path="/knowyourcandidates/:race" element={<KycRace />} />
             <Route path="/knowyourcandidates/:race/:slug" element={<KycCandidate />} />
             <Route path="/:phone" element={<MemberPage />} />
