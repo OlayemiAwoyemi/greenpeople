@@ -32,7 +32,7 @@ const KycRepHub = lazy(() => import("./pages/KycReps.tsx").then((m) => ({ defaul
 const KycRepState = lazy(() => import("./pages/KycReps.tsx").then((m) => ({ default: m.KycRepState })));
 const KycAsmHub = lazy(() => import("./pages/KycReps.tsx").then((m) => ({ default: m.KycAsmHub })));
 const KycAsmState = lazy(() => import("./pages/KycReps.tsx").then((m) => ({ default: m.KycAsmState })));
-const KycSenState = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycSenState })));
+const KycSenState = lazy(() => import("./pages/KycReps.tsx").then((m) => ({ default: m.KycSenState })));
 const KycCandidate = lazy(() => import("./pages/KnowYourCandidates.tsx").then((m) => ({ default: m.KycCandidate })));
 const EpisodePage = lazy(() => import("./pages/ElectionMatters.tsx").then((m) => ({ default: m.EpisodePage })));
 

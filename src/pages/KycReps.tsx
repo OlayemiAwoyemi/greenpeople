@@ -7,7 +7,7 @@ import GreenFooter from "@/components/GreenFooter";
 import { Reveal } from "@/components/sky/Reveal";
 import { GOV_DATE, ZONES } from "@/data/kycGovernor";
 import { ASM_SOURCES, ASM_STATES, type AsmConstituency } from "@/data/kycAssembly";
-import { SEN_DATE } from "@/data/kycSenate";
+import { SEN_DATE, SEN_SOURCES, SEN_STATES } from "@/data/kycSenate";
 import { REP_SOURCES, REP_STATES, type RepConstituency } from "@/data/kycReps";
 import { Method, ProfileBox, Sources, useBase, usePageMeta } from "./KnowYourCandidates";
 import { profileFor } from "@/data/kycProfiles";
@@ -233,6 +233,53 @@ export const KycAsmState = () => {
           </section>
         ))}
         <div className="mt-8"><Sources list={ASM_SOURCES} /></div>
+      </main>
+      <GreenFooter />
+    </div>
+  );
+};
+
+/* ---------- senate: one state, every candidate ---------- */
+
+export const KycSenState = () => {
+  const base = useBase();
+  const { slug } = useParams();
+  const s = SEN_STATES.find((x) => x.slug === slug);
+  const { list, failed } = useStateList("senate", s?.slug);
+  usePageMeta(s ? `${s.state} Senate 2027: know your candidates | Green People` : "Know Your Candidates", s ? `Every Senate candidate in ${s.state}, ${SEN_DATE}.` : "");
+  if (!s) return <Navigate to={`${base}/senate`} replace />;
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      <main className="pt-28 pb-20 max-w-5xl mx-auto px-5">
+        <Link to={`${base}/senate`} className="inline-flex items-center gap-2 text-sm text-olive hover:underline"><FontAwesomeIcon icon={faArrowLeft} className="w-3 h-3" /> All states</Link>
+        <Reveal>
+          <p className="mt-4 eyebrow">Senate · {s.zone} · {SEN_DATE}</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{s.state}</h1>
+          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">Every candidate on INEC's final list, all parties, {s.candidates} in {s.districts.length === 1 ? "one seat" : `${s.districts.length} districts`}. Age, gender and qualifications are as the candidates filed them with INEC.</p>
+        </Reveal>
+        {failed && <p className="mt-6 text-foreground/70">Couldn't load this state's list. Please refresh.</p>}
+        {!list && !failed && <p className="mt-6 text-foreground/60">Loading…</p>}
+        {list?.map((d) => (
+          <section key={d.name} className="mt-8 glass p-5 sm:p-6">
+            <h2 className="text-2xl font-bold text-foreground">{d.name === "FCT" ? "FCT" : `${s.state} ${d.name}`}</h2>
+            <p className="mt-1 text-sm text-foreground/60">{d.total} candidates on the ballot</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {d.candidates.map((x) => (
+                <li key={x.party + x.name} className="rounded-xl bg-white/50 p-3">
+                  <p className="eyebrow">{x.party}</p>
+                  <p className="mt-1 font-semibold text-foreground">{x.name}</p>
+                  <Facts x={x} />
+                  {x.note && <p className="mt-1 text-sm text-foreground/75">{x.note}</p>}
+                  <ProfileBox p={profileFor("sen", s.state, d.name, x.party)} />
+                  <Lookup name={x.name} place={`${s.state} ${d.name} senatorial district`} party={x.party} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p className="mt-8 text-sm text-foreground/70">The search links look the name up; many people share names, so check it's the same person before relying on what you find.</p>
+        <div className="mt-6"><Sources list={SEN_SOURCES} /></div>
       </main>
       <GreenFooter />
     </div>

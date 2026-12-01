@@ -8,8 +8,8 @@ import { Reveal, Pop } from "@/components/sky/Reveal";
 import { COMING, KYC_AS_OF, RACES, type Candidate, type Race } from "@/data/kyc";
 import type { Beat, Source } from "@/data/electionMatters";
 import { GOV_DATE, GOV_STATES, OFF_CYCLE, ZONES, type GovCandidate } from "@/data/kycGovernor";
-import { SEN_DATE, SEN_SOURCES, SEN_STATES, type SenDistrict } from "@/data/kycSenate";
-import { profileFor, type Profile } from "@/data/kycProfiles";
+import { SEN_DATE, SEN_SOURCES, SEN_STATES } from "@/data/kycSenate";
+import type { Profile } from "@/data/kycProfiles";
 
 /** Both /kyc and /knowyourcandidates work; links keep whichever the reader came in on. */
 export const useBase = () => (useLocation().pathname.startsWith("/knowyourcandidates") ? "/knowyourcandidates" : "/kyc");
@@ -94,7 +94,7 @@ export const KycHub = () => {
             <article className="glass h-full p-6 sm:p-8 flex flex-col">
               <p className="eyebrow">{SEN_DATE}</p>
               <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">Senate</h2>
-              <p className="mt-2 text-foreground/75 flex-1">The APC, ADC, NDC and PDP candidates in all 109 districts, state by state.</p>
+              <p className="mt-2 text-foreground/75 flex-1">All 1,303 candidates in the 109 districts, every party, state by state.</p>
               <div className="mt-6"><Link to={`${base}/senate`} className="btn-primary !min-h-11">Find your district <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" /></Link></div>
             </article>
           </Pop>
@@ -482,11 +482,10 @@ export const ProfileBox = ({ p }: { p?: Profile }) =>
 
 /* ---------- senate: states ---------- */
 
-const named = (d: SenDistrict) => d.candidates.filter((c) => c.name);
 
 export const KycSenHub = () => {
   const base = useBase();
-  usePageMeta("Senate 2027: know your candidates | Green People", `The APC, ADC, NDC and PDP Senate candidates in all 109 districts, voting on ${SEN_DATE}, from INEC's final list.`);
+  usePageMeta("Senate 2027: know your candidates | Green People", `All 1,303 Senate candidates in the 109 districts, voting on ${SEN_DATE}, from INEC's final list.`);
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -504,54 +503,13 @@ export const KycSenHub = () => {
               {SEN_STATES.filter((s) => s.zone === z).sort((a, b) => a.state.localeCompare(b.state)).map((s) => (
                 <Link key={s.slug} to={`${base}/senate/${s.slug}`} className="glass block p-4 hover:bg-white/70 transition-colors">
                   <p className="text-lg font-bold text-foreground">{s.state}</p>
-                  <p className="mt-1 text-sm text-foreground/70">{s.districts.length === 1 ? "1 seat" : `${s.districts.length} districts`} · {s.districts.reduce((n, d) => n + named(d).length, 0)} candidates listed</p>
+                  <p className="mt-1 text-sm text-foreground/70">{s.districts.length === 1 ? "1 seat" : `${s.districts.length} districts`} · {s.candidates} candidates</p>
                 </Link>
               ))}
             </div>
           </section>
         ))}
         <div className="mt-10"><Method /></div>
-        <div className="mt-6"><Sources list={SEN_SOURCES} /></div>
-      </main>
-      <GreenFooter />
-    </div>
-  );
-};
-
-export const KycSenState = () => {
-  const base = useBase();
-  const { slug } = useParams();
-  const s = SEN_STATES.find((x) => x.slug === slug);
-  usePageMeta(s ? `${s.state} Senate 2027: know your candidates | Green People` : "Know Your Candidates", s ? `Senate candidates in ${s.state}, ${SEN_DATE}.` : "");
-  if (!s) return <Navigate to={`${base}/senate`} replace />;
-  return (
-    <div className="min-h-screen">
-      <Navbar />
-      <main className="pt-28 pb-20 max-w-5xl mx-auto px-5">
-        <Link to={`${base}/senate`} className="inline-flex items-center gap-2 text-sm text-olive hover:underline"><FontAwesomeIcon icon={faArrowLeft} className="w-3 h-3" /> All states</Link>
-        <Reveal>
-          <p className="mt-4 eyebrow">Senate · {s.zone} · {SEN_DATE}</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight text-foreground">{s.state}</h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-3xl">The candidates of the four biggest parties in each district, from INEC's final list. Other parties' candidates are also on the ballot.</p>
-        </Reveal>
-        {s.districts.map((d, i) => (
-          <Pop key={d.district} delay={0.05 * i}>
-            <section className="mt-8 glass p-5 sm:p-6">
-              <h2 className="text-2xl font-bold text-foreground">{d.district === "FCT" ? "FCT" : `${s.state} ${d.district}`}</h2>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {d.candidates.map((c) => (
-                  <li key={c.party} className="rounded-xl bg-white/50 p-3">
-                    <p className="eyebrow">{c.party}</p>
-                    <p className="mt-1 font-semibold text-foreground">{c.name ?? <span className="font-normal text-foreground/60">{c.check ? "Being checked: the published list is unclear here" : "No candidate on the list"}</span>}</p>
-                    {c.note && <p className="mt-1 text-sm text-foreground/75">{c.note}</p>}
-                    {c.name && <ProfileBox p={profileFor("sen", s.state, d.district, c.party)} />}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </Pop>
-        ))}
-        <p className="mt-8 text-sm text-foreground/70">Names are written as INEC lists them (surname first in most cases). Notes cover public offices only.</p>
         <div className="mt-6"><Sources list={SEN_SOURCES} /></div>
       </main>
       <GreenFooter />
