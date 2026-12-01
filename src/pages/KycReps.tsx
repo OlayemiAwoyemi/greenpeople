@@ -9,7 +9,8 @@ import { GOV_DATE, ZONES } from "@/data/kycGovernor";
 import { ASM_SOURCES, ASM_STATES, type AsmConstituency } from "@/data/kycAssembly";
 import { SEN_DATE } from "@/data/kycSenate";
 import { REP_SOURCES, REP_STATES } from "@/data/kycReps";
-import { Method, Sources, useBase, usePageMeta } from "./KnowYourCandidates";
+import { Method, ProfileBox, Sources, useBase, usePageMeta } from "./KnowYourCandidates";
+import { profileFor } from "@/data/kycProfiles";
 
 type Basic = { age?: number; gender?: string; education?: string; disability?: string };
 const Facts = ({ x }: { x: Basic }) => (
@@ -98,6 +99,7 @@ export const KycRepState = () => {
                   <p className="mt-1 font-semibold text-foreground">{x.name}</p>
                   <Facts x={x} />
                   {x.note && <p className="mt-1 text-sm text-foreground/75">{x.note}</p>}
+                  <ProfileBox p={profileFor("rep", s.state, c.name, x.party)} />
                 </li>
               ))}
             </ul>

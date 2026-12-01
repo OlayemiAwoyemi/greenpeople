@@ -9,6 +9,7 @@ import { COMING, KYC_AS_OF, RACES, type Candidate, type Race } from "@/data/kyc"
 import type { Beat, Source } from "@/data/electionMatters";
 import { GOV_DATE, GOV_STATES, OFF_CYCLE, ZONES, type GovCandidate } from "@/data/kycGovernor";
 import { SEN_DATE, SEN_SOURCES, SEN_STATES, type SenDistrict } from "@/data/kycSenate";
+import { profileFor, type Profile } from "@/data/kycProfiles";
 
 /** Both /kyc and /knowyourcandidates work; links keep whichever the reader came in on. */
 export const useBase = () => (useLocation().pathname.startsWith("/knowyourcandidates") ? "/knowyourcandidates" : "/kyc");
@@ -461,6 +462,23 @@ export const KycGovState = () => {
   );
 };
 
+/* ---------- researched profile (Senate, House) ---------- */
+
+export const ProfileBox = ({ p }: { p?: Profile }) =>
+  p ? (
+    <details className="mt-2 text-sm text-foreground/80">
+      <summary className="cursor-pointer font-semibold text-olive">Full profile</summary>
+      <dl className="mt-2 grid gap-1">
+        {p.born && <div><dt className="inline font-semibold">Born: </dt><dd className="inline">{p.born}</dd></div>}
+        {p.from && <div><dt className="inline font-semibold">From: </dt><dd className="inline">{p.from}</dd></div>}
+        {p.background && <div><dt className="inline font-semibold">Background: </dt><dd className="inline">{p.background}</dd></div>}
+      </dl>
+      {p.offices?.length ? <ul className="mt-2 list-disc pl-5">{p.offices.map((o) => <li key={o}>{o}</li>)}</ul> : null}
+      {p.record?.length ? <><p className="mt-2 font-semibold">On the record</p><ul className="list-disc pl-5">{p.record.map((r) => <li key={r}>{r}</li>)}</ul></> : null}
+      <div className="mt-2"><Sources list={p.sources} /></div>
+    </details>
+  ) : null;
+
 /* ---------- senate: states ---------- */
 
 const named = (d: SenDistrict) => d.candidates.filter((c) => c.name);
@@ -525,6 +543,7 @@ export const KycSenState = () => {
                     <p className="eyebrow">{c.party}</p>
                     <p className="mt-1 font-semibold text-foreground">{c.name ?? <span className="font-normal text-foreground/60">{c.check ? "Being checked: the published list is unclear here" : "No candidate on the list"}</span>}</p>
                     {c.note && <p className="mt-1 text-sm text-foreground/75">{c.note}</p>}
+                    {c.name && <ProfileBox p={profileFor("sen", s.state, d.district, c.party)} />}
                   </li>
                 ))}
               </ul>
